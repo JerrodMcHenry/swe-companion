@@ -26,35 +26,38 @@ export default function Home() {
   return (
     <>
       <div className="hero">
-        <h1>Software engineering interview prep.</h1>
+        <h1>
+          Software engineering <em>interview prep.</em>
+        </h1>
         <HeroSearch />
+        <section className="roles">
+          <h2 className="label">Prepare by role</h2>
+          <div className="pills">
+            {companyRoles(general).map((r) => (
+              <Link key={r.slug} className="pill" href={r.slug === "software-engineer" ? "/companies/other" : `/companies/other/${r.slug}`}>
+                {r.title}
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
-
-      <section>
-        <h2 className="label sechead">Prepare by role</h2>
-        <div className="hints" style={{ marginTop: 0 }}>
-          {companyRoles(general).map((r) => (
-            <Link key={r.slug} className="chip" href={r.slug === "software-engineer" ? "/companies/other" : `/companies/other/${r.slug}`}>
-              {r.title}
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section>
         <h2 className="label sechead">Big Tech</h2>
         <Tiles items={inGroup("Big Tech")} />
       </section>
 
-      <section>
-        <h2 className="label sechead">AI Companies</h2>
-        <Tiles items={inGroup("AI Companies")} />
-      </section>
-
-      <section>
-        <h2 className="label sechead">Quantitative Trading</h2>
-        <Tiles items={inGroup("Quantitative Trading")} />
-      </section>
+      {/* On desktop, AI Companies and Quantitative Trading share one row, each as wide as its number of tiles. */}
+      <div className="duo">
+        <section style={{ flex: inGroup("AI Companies").length }}>
+          <h2 className="label sechead">AI Companies</h2>
+          <Tiles items={inGroup("AI Companies")} />
+        </section>
+        <section style={{ flex: inGroup("Quantitative Trading").length }}>
+          <h2 className="label sechead">Quantitative Trading</h2>
+          <Tiles items={inGroup("Quantitative Trading")} />
+        </section>
+      </div>
 
       <section>
         <h2 className="label sechead">Types of employer</h2>

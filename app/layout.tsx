@@ -21,9 +21,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <div className="wrap bar">
             <Link href="/" className="brand">
-              <span className="mark" aria-hidden="true">
-                SC
-              </span>
+              <svg className="mark" viewBox="0 0 26 26" aria-hidden="true">
+                <rect width="26" height="26" rx="7" />
+                <path d="M8 9l4 4-4 4M14 17h5" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               SWE Companion
             </Link>
             <Nav />

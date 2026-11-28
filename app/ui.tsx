@@ -10,6 +10,14 @@ const icons: Record<string, string> = {
   seed: "M12 21v-8M12 13c0-4 3-7 7-7 0 4-3 7-7 7zM12 13c0-3-2-6-6-6 0 3 2 6 6 6",
 };
 
+// Neutral monogram text: the capitals of a multi-capital name (OpenAI → OAI, Jane Street → JS), otherwise the first two letters (Google → Go).
+const monogram = (name: string) => {
+  const caps = name.match(/[A-Z]/g) ?? [];
+  return caps.length >= 2 ? caps.slice(0, 3).join("") : name.slice(0, 2);
+};
+// Monograms are tinted by employer group with existing theme colours, never brand colours.
+const groupTint: Partial<Record<Company["group"], string>> = { "Big Tech": "t-big", "AI Companies": "t-ai", "Quantitative Trading": "t-quant" };
+
 export function Logo({ company, large }: { company: Company; large?: boolean }) {
   return (
     <span className={large ? "logo lg" : "logo"} aria-hidden="true">
@@ -21,7 +29,7 @@ export function Logo({ company, large }: { company: Company; large?: boolean }) 
         </span>
       ) : (
         // Neutral monogram for every company: no brand owner has licensed its logo for this use (research/phase-e/brand-review.md).
-        <span className="gicon mono-tile">{company.name[0]}</span>
+        <span className={`gicon mono-tile ${groupTint[company.group] ?? ""}`}>{monogram(company.name)}</span>
       )}
     </span>
   );
