@@ -53,13 +53,12 @@ export default function ResourcesPage() {
               {t.title}
             </a>
           ))}
-        {learning
-          .filter((t) => t.resources.length > 0)
-          .map((t) => (
-            <a key={t.id} className="chip" href={`#${t.id}`}>
-              {t.title}
-            </a>
-          ))}
+        {/* One chip for all learning topics keeps the jump list short; each topic still has its own section. */}
+        {learning.some((t) => t.resources.length > 0) && (
+          <a className="chip" href={`#${learning.find((t) => t.resources.length > 0)!.id}`}>
+            Learning topics
+          </a>
+        )}
         <a className="chip" href="#official">
           Official company prep
         </a>

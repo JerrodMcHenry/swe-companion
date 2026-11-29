@@ -259,6 +259,14 @@ Automated review: `research/phase-e/content-review-web-backend.md`.
 | firmware-architecture | `content/topics/firmware-architecture.ts` | `/learn/topics/firmware-architecture` | DMA, watchdogs, update safety; safety-standard awareness wording; whether the Start here picks are sound. |
 | mobile-performance-security | `content/topics/mobile-performance-security.ts` | `/learn/topics/mobile-performance-security` | MASVS v2 mapping, secure storage, pinning; whether the Start here picks are sound. |
 
+## Carried-forward verification limitations
+
+- Swift: Swift 6 strict-concurrency claims (mobile questions on actors and the retain-cycle snippet) were checked only against a Swift 5.8 compiler.
+- Kotlin: no Kotlin toolchain was available; Kotlin and Android answers were checked by reading against official docs, not compiled.
+- C: compiler behaviour (volatile, undefined behaviour) checked on one Apple clang version and an Arm cross-compile; not on target hardware.
+- Videos: caption samples (level C) cover about 140 videos; none was watched in full; two videos have only garbled captions.
+- Security/auth, concurrency, distributed systems and databases, embedded memory and interrupts, AI security and evaluation, and all educational recommendations still need qualified human review.
+
 ## Priority 2 — recommended starting resources
 
 Every topic's Start here video is listed in `research/learning-paths-2026-11/lp5-caption-pass.md` with the verification level reached (C = captions sampled, T = description and chapters only). A reviewer should watch at least the opening and one middle section of each start video for Priority 1 topics, and confirm it is accurate, current and appropriate for the level. Production-practice resources (SRE book chapters, Kubernetes docs, OWASP cheat sheets) should be checked for currency.

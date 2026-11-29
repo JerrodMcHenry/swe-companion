@@ -50,3 +50,13 @@ Tasks (pick 3–4 matching the participant):
 - Summarize issues by frequency and impact (blocked a task > slowed it > cosmetic).
 - Fix only issues seen in more than one session or that blocked a task, consistent with the simplicity requirements.
 - Outcome reports (offers, interviews) are anecdotal: record them as such and do not publish claims based on them.
+
+
+## LP6 additions (2026-11-28): tasks across the expanded product
+
+Add these tasks (time each, note where the participant hesitates; don't help):
+1. Find the learning path for your target career. 2. Name the first topic you would study and why. 3. Find a credible video for it. 4. Find a written alternative. 5. Find a practical exercise. 6. Find interview questions for that topic. 7. Find preparation for a specific employer (or employer type). 8. Your interview is in three days: decide what to prioritise.
+
+Include specialists where possible: infrastructure (DevOps/SRE/platform/cloud), application security, mobile, embedded.
+
+Ask afterwards (1–5 scales plus one comment each): time to find relevant material; clarity of recommendations; usefulness of the resources; anything essential missing; anything confusing; any technical inaccuracy noticed; did the site reduce uncertainty about what to prepare? Record answers verbatim; never invent or paraphrase feedback into stronger claims; make no employment-outcome claims.

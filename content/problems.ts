@@ -36,12 +36,12 @@ export const patterns: Pattern[] = [
 // company. `employers` holds each employer selection (and its priority) from the earlier employer research.
 export const problems: Problem[] = [
   { name: "Product of Array Except Self", url: lc("product-of-array-except-self"), difficulty: "Medium", pattern: "Arrays & hashing", priority: "Core", explanation: nc("bNvIQI2wAjk"), employers: { "hudson-river-trading": "Important",google: "Core",amazon: "Core","ai-startups": "Core","growth-stage": "Core","established-tech": "Core"} },
-  { name: "Longest Consecutive Sequence", url: lc("longest-consecutive-sequence"), difficulty: "Medium", pattern: "Arrays & hashing", priority: "Important", explanation: nc("P6RZZMu_maU"), employers: {perplexity: "Important",google: "Core",microsoft: "Core","ai-startups": "Core","established-tech": "Core"} },
+  { name: "Longest Consecutive Sequence", url: lc("longest-consecutive-sequence"), difficulty: "Medium", pattern: "Arrays & hashing", priority: "Core", explanation: nc("P6RZZMu_maU"), employers: {perplexity: "Important",google: "Core",microsoft: "Core","ai-startups": "Core","established-tech": "Core"} },
   { name: "Valid Sudoku", url: lc("valid-sudoku"), difficulty: "Medium", pattern: "Arrays & hashing", priority: "Important", explanation: nc("TjFXEUCMqI8"), employers: {meta: "Core"} },
   { name: "Majority Element", url: lc("majority-element"), difficulty: "Easy", pattern: "Arrays & hashing", priority: "Important", explanation: nc("7pnhv842keE"), employers: {"early-stage-startups": "Important","ai-startups": "Core","growth-stage": "Core","established-tech": "Core",enterprise: "Core",other: "Core"} },
   { name: "Longest Palindrome", url: lc("longest-palindrome"), difficulty: "Easy", pattern: "Arrays & hashing", priority: "Important", employers: {enterprise: "Core",other: "Core"} },
   { name: "Two Sum", url: lc("two-sum"), difficulty: "Easy", pattern: "Arrays & hashing", priority: "Core", explanation: nc("KLlXCFG5TnA"), employers: { "jump-trading": "Core", perplexity: "Core" } },
-  { name: "Valid Anagram", url: lc("valid-anagram"), difficulty: "Easy", pattern: "Arrays & hashing", priority: "Important", explanation: nc("9UtInBqnCgA") },
+  { name: "Valid Anagram", url: lc("valid-anagram"), difficulty: "Easy", pattern: "Arrays & hashing", priority: "Core", explanation: nc("9UtInBqnCgA") },
   { name: "Group Anagrams", url: lc("group-anagrams"), difficulty: "Medium", pattern: "Arrays & hashing", priority: "Core", explanation: nc("vzdNOK2oB2E"), employers: { perplexity: "Core" } },
   { name: "3Sum", url: lc("3sum"), difficulty: "Medium", pattern: "Two pointers", priority: "Important", explanation: nc("jzZsG8n2R9A"), employers: {google: "Core"} },
   { name: "Squares of a Sorted Array", url: lc("squares-of-a-sorted-array"), difficulty: "Easy", pattern: "Two pointers", priority: "Core", explanation: nc("FPCZsG_AkUg"), employers: {meta: "Core",enterprise: "Core",other: "Core"} },

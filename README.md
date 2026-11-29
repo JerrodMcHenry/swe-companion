@@ -19,6 +19,10 @@ SWE Companion exists to help engineers get jobs and get paid, and to build bette
 - **Resource Library** (a directory by topic) and seven **Getting Hired** guides: application strategy, job descriptions, resumes with LinkedIn and GitHub, projects, performing in interviews, interview recovery, and offers and negotiation.
 - Global search (⌘K) across companies, roles and equivalent job titles, question groups, questions, problems, resources and guides; light and dark themes; mobile layouts.
 
+## Release status (2026-11-28)
+
+Development complete: the approved functionality is implemented and final technical verification passes (`research/learning-paths-2026-11/lp6-verification.md`). Not yet restricted-beta ready or public-release ready: human expert review, legal and brand review, real-device testing, restricted deployment and user validation remain (`research/phase-e/beta-readiness.md`).
+
 ## Maintenance
 
 Follow `research/phase-e/maintenance-policy.md` (review schedule and how to add content). Content review records are in `research/phase-e/`. The `research/` folder is internal and is not part of the static site.

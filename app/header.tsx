@@ -123,7 +123,23 @@ export function SearchDialog() {
     if (!index || words.length === 0) return [];
     // Each word must start a word in the entry, so "rag" finds RAG but not "average".
     const patterns = words.map((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
-    return index.filter((i) => patterns.every((p) => p.test(`${i.t} ${i.k} ${i.x ?? ""}`.toLowerCase()))).slice(0, 12);
+    const matches = index.filter((i) => patterns.every((p) => p.test(`${i.t} ${i.k} ${i.x ?? ""}`.toLowerCase())));
+    // Rank titles that match the query best first (exact title, then whole words, then word starts); the index order
+    // breaks ties, so "Java" finds the Java topic before JavaScript questions.
+    const q = query.trim().toLowerCase();
+    const whole = query.toLowerCase().split(/\s+/).filter(Boolean).map((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`));
+    const rank = (i: Item) => {
+      const t = i.t.toLowerCase();
+      if (t === q) return 0;
+      if (whole.every((p) => p.test(t))) return 1;
+      if (patterns.every((p) => p.test(t))) return 2;
+      return 3;
+    };
+    return matches
+      .map((i, n) => ({ i, n, r: rank(i) }))
+      .sort((a, b) => a.r - b.r || a.n - b.n)
+      .slice(0, 12)
+      .map((m) => m.i);
   }, [index, query]);
 
   const close = () => {
@@ -146,7 +162,7 @@ export function SearchDialog() {
         <input
           ref={input}
           value={query}
-          placeholder="Search companies, questions, problems and resources"
+          placeholder="Search companies, topics, questions and problems"
           aria-label="Search"
           aria-controls="search-results"
           aria-activedescendant={results[active] ? `sr-${active}` : undefined}

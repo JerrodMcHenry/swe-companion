@@ -60,3 +60,23 @@ Removed: none.
 ## For the orchestrator (outside my files)
 - `content/questions.ts` line 54 (DSA set): the TIH "coding-interview-techniques" note says "how to clarify, communicate and test"; that content is now at `/coding-interview-cheatsheet/`. Repoint or reword.
 - Meta front-end posting minimums need a browser check.
+
+## LP6 Meta front-end check (2026-11-28)
+
+Method: Claude in Chrome, signed out, own tab, page text only (no forms, no logins, PDFs not opened).
+
+| Check | URL | Finding |
+|---|---|---|
+| FEE initial prep page | https://www.metacareers.com/FEE-prep-initial (redirects to trailing slash) | Live. "The initial interview is a 60-minute conversation with an engineer"; "designed to assess your technical and behavioral skills". Topics and tools only in the downloadable guide (not opened). Matches meta.ts. |
+| FEE full-loop prep page | https://www.metacareers.com/FEE-prep-onsite | Live. "at least three conversations with our engineers". No round types or lengths. |
+| ML initial prep page | https://www.metacareers.com/ML-prep-initial/ | Live. "a 45-minute conversation with an engineer"; "designed to assess your technical skills". Matches meta.ts. |
+| ML full-loop prep page | https://www.metacareers.com/ML-prep-onsite/ | Live. "up to six 45-minute conversations with our engineers". Matches meta.ts. |
+| Job search `front end` | https://www.metacareers.com/jobsearch/?q=front%20end | 148 items, fuzzy matching; first page has no front-end-titled role (Design Engineer, Facebook; Software Engineer (Technical Leadership); hardware roles). |
+| Job search `"front end engineer"` | https://www.metacareers.com/jobsearch/?q=%22front%20end%20engineer%22 | 133 items, 14 pages; page 1 has no Front End Engineer title. |
+| Job search `frontend` | https://www.metacareers.com/jobsearch/?q=frontend | 77 items; page 1 has no front-end title (Production Engineer, ASIC, etc.). |
+| Job search `"software engineer, front end"` | https://www.metacareers.com/jobsearch/?q=%22software%20engineer%2C%20front%20end%22 | 70 items, 7 pages; page 1: Software Engineer (Technical Leadership), Systems, Product, Product Engineering, Backend Applied AI. No "Front End" title. |
+| Closest web posting | https://www.metacareers.com/jobs/1411303244365622/ (Software Engineer, Product, Tel Aviv, Web Journeys) | Senior technical-leadership role building Facebook mobile web; minimums state experience and "developing web applications or backend services" but no years or degree. Not a front-end-titled or entry-level posting. |
+
+Limits: only page 1 of each search was read (search ranking is fuzzy, so later pages were not exhaustively checked). The FEE and ML PDF guides were not opened.
+
+Conclusion: the official FEE and ML prep pages and their claims in `content/companies/meta.ts` are confirmed as of 28 Nov 2026. No Front End Engineer or "Software Engineer, Front End" posting was found, so front-end posting minimums remain unverified. `content/companies/meta.ts` was not changed: nothing contradicted it and the limitation is still there. `checked` stays 2026-11-27 because the other facts were not re-checked.

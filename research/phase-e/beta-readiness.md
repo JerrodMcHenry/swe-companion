@@ -1,52 +1,56 @@
-# V1 limited beta — readiness checklist (2026-11-27)
+# Restricted beta readiness (updated 2026-11-28, LP6)
 
-Internal. Tick items as they are done; owner decisions are marked **Owner**.
+Internal. Tick items as they are done; owner decisions are marked **Owner**. Release states:
 
-## 1. Technical verification
-- [x] `npm run build` passes: type check, content checks, static export (170 routes, 168 HTML pages).
-- [x] No broken internal links; external links checked (only bot-blocked sites fail automated checks; read in a browser).
-- [x] All content pages fit at 320 and 360 px; light and dark themes; keyboard focus, search and question expansion work.
-- [x] Mobile primary controls about 44 px (chips 36 px with spacing); inputs 16 px to avoid iOS zoom.
-- [ ] Before each beta build: rerun the build and the link check (see `maintenance-policy.md`).
+- **Development complete** — approved functionality and architecture implemented; final technical verification passes. **Status: met (LP6, 2026-11-28).**
+- **Restricted beta ready** — priority content risks handled well enough for a limited, clearly disclosed test; real-device checks, deployment restrictions and known limitations handled. **Status: not yet — see "Beta blockers".**
+- **Public release ready** — human expert review, legal and brand review, real-device testing and user validation complete. **Status: not met.**
 
-## 2. Outstanding human content review (not done — required before public launch)
-- [ ] Qualified reviewers check the 569 answers, in this priority: security → concurrency → databases → AI engineering → machine learning → system design (details in `README.md` in this folder and each `content-review-*.md`).
-- [x] Automated, source-backed audit completed and recorded; it is **not** human expert review.
-- Beta participants should be told answers have not yet been expert-reviewed and asked to report errors.
+## 1. Technical verification (done in LP6)
+- [x] Clean `npm run build`: type check, content checks, static export — 309 routes, 307 HTML pages including 404.
+- [x] Content integrity: 14 careers, 28 published paths (0 drafts), 101 topics (0 orphans, all with video), 726 library resources, 29 question sets, 664 questions, 94 problems (21 Core), 20 employers, 7 guides; every topic has a free route.
+- [x] Internal links: 0 broken. External links: 916 URLs — 870 reachable, 22 redirected to the intended page, 24 blocked to scripts (checked earlier by browser or page-reading tools), 0 removed (`research/learning-paths-2026-11/lp6-verification.md`).
+- [x] No horizontal overflow on any page at 320, 390, 768 and 1440 px; one h1 per page; every control has an accessible name; visible focus on every Tab stop for 13 page types (browser emulation only).
+- [x] Static export privacy scan: no research, review packets, drafts, credentials or tracking.
+- [ ] Before each beta build: rerun the build and link check (`maintenance-policy.md`).
 
-## 3. Employer evidence limitations (keep visible on pages; re-check per maintenance policy)
-- Meta front end postings not found (page rests on Meta's official prep page); Meta ML minimums from 3 postings.
-- Which Amazon candidates get the AI-assisted assessment is unknown.
-- Solutions Engineer formats: only AWS's 2021 blogs are official.
-- HRT full-stack: official 2025 interview guidance mentions full-stack candidates; no full-stack posting found on 27 Nov 2026 (stated on the page).
-- Citadel Securities and HRT block automated requests; content read in a browser.
+## 2. Content risk (beta: disclose; public: resolve)
+- [ ] Qualified human review of Priority 1 items in `research/human-review/packet.md` (138 answers, 21 topics) — **beta blocker for the highest-risk items: security, auth, cryptography, concurrency, embedded memory/interrupts** (or keep them clearly labelled as not expert-reviewed during the beta).
+- [ ] Remaining answers and learning recommendations — public-release blocker.
+- [x] Automated audits completed and recorded; never described as human review.
 
-## 4. Brand and legal uncertainties
-- Neutral monograms only; no logo licence obtained (`brand-review.md`, not legal advice).
-- Footer disclaimer: independent, not affiliated with, endorsed or sponsored by companies named.
-- [ ] **Owner** (before public launch): legal review of company-name use, the disclaimer and linking practices. No trademark or legal clearance has been obtained.
+## 3. Employer evidence (keep caveats on pages)
+- Meta front-end posting minimums unverified (no front-end-titled posting found 2026-11-28); Amazon AI-assisted assessment scope unknown; Solutions/FDE formats largely third-party; Google SRE interview guidance dates from 2018 (role evidence current); Citadel Securities and HRT block scripts.
 
-## 5. Repository privacy
-- The source repository stays private. `research/`, `CLAUDE.md` and review records are in the repository only.
-- [x] The static export (`out/`) contains no research notes, review records, temporary files, credentials or personal information (scanned 27 Nov 2026; only illustrative addresses such as `a@x.com` inside code examples).
-- Deploying the website publishes only `out/`. Making the repository public would publish `research/` and history too — decide that separately.
+## 4. Brand and legal
+- [ ] **Owner**: legal review using `research/release/legal-brand-checklist.md` — public-release blocker. Neutral monograms only; no logos.
 
-## 6. Static deployment requirements
-- Host serves `out/` as static files, maps extensionless URLs to `.html` (`/questions/python` → `questions/python.html`) and serves `404.html` for unknown paths. No server, database or environment variables are needed.
-- Recommended for a private GitHub repository: **Cloudflare Pages** or **Netlify** connected to the private repo (build command `npm run build`, output directory `out`, Node 20+). Both serve extensionless `.html` routes and a root `404.html`. Vercel also supports Next.js static exports. Check each provider's current plan terms; GitHub Pages from a private repository requires a paid GitHub plan.
-- For a limited beta, restrict access (for example Cloudflare Access in front of Cloudflare Pages, or the host's password protection) and consider adding `robots: { index: false }` to the root metadata until public launch so unreviewed content is not indexed.
-- [ ] **Owner**: choose the host, create the account and deploy (not done here).
+## 5. Real devices
+- [ ] Run `research/release/real-device-testing.md` on an iPhone (Safari), an Android phone (Chrome), desktop Chrome and desktop Safari — **beta blocker**.
 
-## 7. Manual user validation
-- [ ] Run `user-validation-checklist.md` with 10–20 job seekers (new graduates, career switchers, experienced and laid-off engineers, varied specialties).
-- [ ] Record findings; fix only issues that blocked a task or recurred; no outcome claims without evidence.
+## 6. Repository privacy
+- Repository stays private; `research/` (including human-review records) is never deployed. Deploying publishes only `out/`.
 
-## Beta blockers (must do before inviting beta users)
-1. **Owner** chooses a host, deploys `out/` and restricts access.
-2. Tell beta users that answers are not yet expert-reviewed, and give them a way to report errors (for example a shared email address; no feedback platform).
+## 7. Restricted deployment (**Owner**, not done here)
+- [ ] Choose a static host that serves extensionless `.html` routes and `404.html` (Cloudflare Pages, Netlify or similar; check current terms).
+- [ ] Restrict access at the host level (for example Cloudflare Access or host password protection) — no authentication in the app.
+- [ ] Prevent indexing during the beta: `robots: { index: false }` in root metadata and/or an `X-Robots-Tag: noindex` header at the host, plus a disallow-all `robots.txt` (decide before deploying; not added yet).
+- [ ] Tell beta users that answers and recommendations have not had human expert review and how to report errors (a shared email address; no feedback system in the app).
 
-## Public-launch blockers
-1. Human expert review of high-priority answers.
-2. Legal review of company names, disclaimer and linking.
-3. Results from the user validation sessions addressed.
-4. Re-check fast-changing employer and AI-policy evidence (every 3 months).
+## 8. Feedback, errors and corrections
+- Collect reports by email; triage weekly; fix content with the procedures in `maintenance-policy.md` ("Correcting and replacing content"); record human review in `research/human-review/log.md`.
+
+## 9. User validation
+- [ ] Run `research/phase-e/user-validation-checklist.md` with 10–20 candidates. Fix issues that block tasks or recur. No outcome claims without evidence.
+
+## Beta blockers
+1. **Owner**: host, restricted access, no-index decision.
+2. Real-device checks (`research/release/real-device-testing.md`).
+3. Disclosure to beta users plus an error-reporting address.
+4. Human review of the highest-risk Priority 1 items, or explicit disclosure that they are unreviewed.
+
+## Public-release blockers
+1. Human expert review of Priority 1, then remaining content.
+2. Legal and brand review.
+3. User validation results addressed.
+4. Re-check fast-changing employer, AI-policy and resource evidence (3-month cycle).

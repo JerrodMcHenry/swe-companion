@@ -97,6 +97,10 @@ Follow `research/phase-e/maintenance-policy.md`: AI-interview policies and AI-co
 
 The product owner exclusively controls staging, commits and pushes. Only read-only git commands (`status`, `log`, `diff`, `show`, `branch`) are allowed. Never run `add`, `commit`, `push`, `reset`, `checkout`, `switch`, `stash`, `restore`, `rebase`, `merge` or `rm`, or rewrite history, without explicit authorization.
 
+## Release status
+
+Development complete (LP6, 2026-11-28). Restricted beta and public release depend on the checklists in `research/phase-e/beta-readiness.md`, `research/release/` and `research/human-review/`. Scope is frozen: only correct defects or narrowly scoped issues.
+
 ## Reporting
 
 After each batch, report what changed, what was removed and retained, content and link verification, build and browser checks, remaining limitations, the file structure where relevant and a suggested commit message. Never claim checks that were not performed. Stop and wait for review.
