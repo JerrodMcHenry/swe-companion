@@ -14,6 +14,16 @@ const guide: CareerGuide = {
       ],
     },
     {
+      heading: "Short on time",
+      items: [
+        "Interview tomorrow: open your company and role page and work down its categories in order; solve a few Core problems (shown first on Coding Problems) in the patterns you are least sure of; reread the Interview approach questions; prepare three behavioral stories; read the employer's official preparation page; then rest.",
+        "In three days: add the Important problems for those patterns and the top two or three categories on your company page, and do one timed practice problem out loud.",
+        "In one week: add the rest of your company or role selection, at least one mock interview, and one system design walkthrough if your recruiter confirms a design round.",
+        "In several weeks: follow a longer plan such as Grind 75 or the NeetCode roadmap, and use the Resource Library for topics you are weak in.",
+        "Core problems cover common, transferable patterns. They are a starting point, not a prediction of what any employer will ask.",
+      ],
+    },
+    {
       heading: "Coding rounds",
       items: [
         "Restate the problem in your own words and ask clarifying questions: input size and types, empty or invalid input, duplicates, negative numbers, whether the input is sorted, and what to return when there is no answer.",
@@ -61,6 +71,13 @@ const guide: CareerGuide = {
       ],
     },
     {
+      heading: "Mock interviews",
+      items: [
+        "Watch one official mock interview first to see what interviewers expect: Google, Amazon and Microsoft publish free videos (below, and on their company pages). They show expectations and communication, not the exact format of your interview.",
+        "Then practise at least once in realistic conditions: a timed problem, out loud, with a friend or peer playing the interviewer, followed by honest feedback.",
+      ],
+    },
+    {
       heading: "AI tools and interview rules",
       items: [
         "Use AI assistants only when the employer explicitly allows them for that round, and only in the way allowed. Policies differ by company and by round, and some employers state that using AI without permission can disqualify you.",
@@ -70,7 +87,7 @@ const guide: CareerGuide = {
   ],
   recommendations: [
     "Think out loud throughout; the interviewer can only assess reasoning they can hear.",
-    "Do a few mock interviews with a friend or a peer platform before important rounds.",
+    "Do a few mock interviews with a friend or a peer before important rounds.",
     "Write a short note after every interview about what went well and what to practise (see Interview Failure Recovery).",
   ],
   mistakes: [
@@ -86,6 +103,16 @@ const guide: CareerGuide = {
       title: "Tech Interview Handbook — Coding interview techniques",
       url: "https://www.techinterviewhandbook.org/coding-interview-techniques/",
       note: "Free: what to do before, during and after a coding interview, with a checklist.",
+    },
+    {
+      title: "Google — mock coding interview",
+      url: "https://www.youtube.com/watch?v=21pmwl0hrME",
+      note: "Official video (Life at Google, 2023, 15 min): two Google engineers run a mock coding interview, improving a pair-sum solution step by step and ending with tips.",
+    },
+    {
+      title: "Amazon — SDE interview coding example",
+      url: "https://www.youtube.com/watch?v=yKz2kPip4sg",
+      note: "Official video (Inside Amazon, 2021, 15 min): an Amazon engineer talks through solving a sample problem, as guidance for the coding part of an SDE interview. The coding tool shown may have changed.",
     },
     {
       title: "Interviewing at Google: tips",

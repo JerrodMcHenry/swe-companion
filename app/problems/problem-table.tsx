@@ -92,6 +92,7 @@ export default function ProblemTable({ problems, patterns, employers }: { proble
                   <a className="p" href={p.url} target="_blank" rel="noreferrer">
                     {p.name} ↗
                   </a>
+                  {priorityOf(p) === "Core" && <span className="tag core">Core</span>}
                   <span className="pat-m">{p.pattern}</span>
                 </td>
                 <td className="hide-m pat">{p.pattern}</td>
@@ -120,7 +121,7 @@ export default function ProblemTable({ problems, patterns, employers }: { proble
         </table>
       </div>
       <p className="xs faint" style={{ marginTop: 10 }}>
-        Ordered by preparation priority. Representative practice by pattern, not documented company questions.
+        Ordered by preparation priority. <strong>Core</strong> problems cover the most transferable patterns, so practise them first; they are not predictions of what any employer will ask. Representative practice by pattern, not documented company questions.
       </p>
     </>
   );

@@ -8,7 +8,8 @@ import { SearchIcon } from "./ui";
 // Client component: highlights the current section, switches the theme and runs global search.
 
 export const sections = [
-  { href: "/", title: "Interview Prep", short: "Interview Prep", icon: "M4 6h16M4 12h16M4 18h10" },
+  { href: "/", title: "Interview Prep", short: "Interview", icon: "M4 6h16M4 12h16M4 18h10" },
+  { href: "/learn", title: "Learning Paths", short: "Learn", icon: "M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" },
   { href: "/resources", title: "Resource Library", short: "Resources", icon: "M5 4h10l4 4v12H5zM9 12h6M9 16h6" },
   { href: "/getting-hired", title: "Getting Hired", short: "Getting Hired", icon: "M3 7h18v13H3zM9 7V5h6v2" },
 ];

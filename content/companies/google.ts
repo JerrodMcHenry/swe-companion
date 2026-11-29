@@ -31,6 +31,8 @@ const company: Company = {
     { title: "Interviewing at Google: tips", url: "https://www.google.com/about/careers/applications/interview-tips", note: "Official: what interviewers look for, behavioral advice and preparation tips." },
     { title: "How we hire", url: "https://www.google.com/about/careers/applications/how-we-hire/", note: "Official: the stages of Google's process and its AI policy." },
     { title: "How to solve a Google coding interview question", url: "https://www.youtube.com/watch?v=Ti5vfu9arXQ", note: "Official mock interview video showing the expected communication." },
+    { title: "Mock coding interview (Google India engineers)", url: "https://www.youtube.com/watch?v=21pmwl0hrME", note: "Official video (Life at Google, 2023, 15 min): a second mock coding interview, improving a pair-sum solution step by step." },
+    { title: "Mock system design interview (Google India engineers)", url: "https://www.youtube.com/watch?v=S1DvEdR0iUo", note: "Official video (Life at Google, 2023, 21 min): an experienced engineer designs a data pipeline. It shows experienced-level expectations; system design is not established for early-career loops, so use it only if your recruiter confirms a design round." },
   ],
   caveat:
     "System design is not established at this level: none of the reviewed early-career reports included it, and one included an object-oriented design round. Rounds vary by team and location; your recruiter's description overrides this page.",

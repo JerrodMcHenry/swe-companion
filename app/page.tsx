@@ -40,6 +40,13 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <p className="hero-learn">
+          Building skills rather than preparing for an interview?{" "}
+          <Link className="link" href="/learn">
+            Learning Paths
+          </Link>{" "}
+          has curated videos, reading and practice.
+        </p>
       </div>
 
       <section>

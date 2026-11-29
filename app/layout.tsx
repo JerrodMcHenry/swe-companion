@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <rect width="26" height="26" rx="7" />
                 <path d="M8 9l4 4-4 4M14 17h5" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              SWE Companion
+              <span className="brand-name">SWE Companion</span>
             </Link>
             <Nav />
             <div className="spacer" />
@@ -36,11 +36,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="wrap">{children}</main>
         <footer className="wrap">
           <div className="foot">
-            <span>SWE Companion · links to the best free interview preparation</span>
+            <span>SWE Companion · links to the best free interview preparation and learning resources</span>
             <span>Interview processes change. Confirm formats with your recruiter.</span>
           </div>
           <p className="foot-note">
-            SWE Companion is an independent resource and is not affiliated with, endorsed by or sponsored by any company named on this site. Company names are trademarks of their respective owners and are used only to identify employers.
+            SWE Companion is an independent resource and is not affiliated with, endorsed by or sponsored by any company or educator named on this site. Company names are trademarks of their respective owners and are used only to identify employers.
           </p>
         </footer>
         <MobileTabs />

@@ -26,6 +26,7 @@ const company: Company = {
   officialResources: [
     { title: "Technical interviewing", url: "https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing", note: "Official: the coding environment, language choice and testing expectations." },
     { title: "Interview tips", url: "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html", note: "Official: behavioral preparation." },
+    { title: "How to prepare for your Microsoft interview: technical interviews", url: "https://www.youtube.com/watch?v=8Myx-vy0csM", note: "Official video (Working at Microsoft, 2020, 10 min) for students and recent graduates. Its mentions of in-person interviews and whiteboarding are out of date: Microsoft now says all its interviews are virtual." },
   ],
   caveat:
     "Microsoft's guidance covers all levels; no entry-level round list was found in our review (November 2026), and candidate evidence for new-grad loops is weak. Confirm with your recruiter.",

@@ -44,6 +44,8 @@ const company: Company = {
     { title: "Data roles interview prep (university)", url: "https://amazon.jobs/content/en/how-we-hire/university/data", note: "Official: the SQL, Python and data modeling topics for data engineering roles." },
     { title: "AWS early-career solutions architect interview advice", url: "https://aws.amazon.com/blogs/training-and-certification/landing-your-early-cloud-career-role-blog-2-solidifying-your-technical-toolkit-for-your-interview/", note: "Official AWS blog series (2021): technical fundamentals, Leadership Principles and presenting." },
     { title: "Leadership Principles", url: "https://www.amazon.jobs/content/en/our-workplace/leadership-principles", note: "Official: read them before mapping your stories." },
+    { title: "SDE interview coding example", url: "https://www.youtube.com/watch?v=yKz2kPip4sg", note: "Official video (Inside Amazon, 2021, 15 min): an Amazon engineer talks through solving a sample problem, as guidance for the coding part of the SDE interview. The coding tool shown may have changed." },
+    { title: "STAR method", url: "https://www.youtube.com/watch?v=UQrTMxouDUY", note: "Official video (Inside Amazon, 2024, 6 min): structuring behavioral answers." },
     { title: "Your complete guide to the Amazon interview process", url: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide", note: "Official: the STAR method and using \"I\" in answers." },
   ],
   caveat:

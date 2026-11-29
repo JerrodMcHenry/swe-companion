@@ -112,3 +112,50 @@ export type CareerGuide = {
   relatedQuestions?: string[]; // question set slugs
   relatedGuides?: string[]; // paths such as "/getting-hired/resume"
 };
+
+// ---------- Learning Paths ----------
+
+export type Access = "Free" | "Free with account" | "Partly free" | "Paid";
+
+// A learning resource, defined once in content/library.ts and referenced by id from topics (and from question
+// sets where the same resource serves both). It is a Resource, so question sets and the Resource Library use it as is.
+export type LearningResource = Resource & {
+  kind: "Video" | "Playlist" | "Course" | "Article" | "Docs" | "Repo" | "Book" | "Exercise";
+  by: string; // educator, channel, author or organisation
+  access: Access;
+  duration?: string; // videos only, as verified on the video page (h:mm:ss or m:ss)
+  videos?: number; // playlists only: number of videos (never an invented total runtime)
+  level?: "Entry" | "Intermediate" | "Advanced";
+};
+
+// A shared learning topic (content/topics/<slug>.ts). Lists hold library ids; the first item in each list is the
+// recommended starting point. A topic file exists only when the topic is complete and verified.
+export type Topic = {
+  slug: string; // /learn/topics/<slug>
+  title: string;
+  summary: string; // one line for lists and search
+  why: string;
+  know: string[];
+  watch: string[];
+  noVideo?: string; // why there is no credible free video (documented exception instead of a weak pick)
+  read: string[];
+  practice: string[];
+  books?: string[]; // optional deeper study, including paid
+  practiceNote?: string; // one line for a suggested exercise that is not a link
+  interview: { title: string; href: string; detail: string }[]; // links into question sets and problems
+  checked: string; // date the resources were last verified (not a human expert review)
+};
+
+// A learning path: an ordered list of shared topics, each with why it matters for this career.
+export type LearningPath = { steps: { topic: string; why: string }[]; draft?: boolean };
+
+export type Career = {
+  slug: string; // /learn/<slug>
+  title: string;
+  group: "Software engineering" | "Data and AI" | "Customer-facing engineering" | "Specialized engineering";
+  also?: string; // equivalent job titles, matched by search
+  description: string;
+  role?: RoleSlug; // the existing interview preparation role, if there is one
+  entry?: LearningPath;
+  advanced?: LearningPath;
+};

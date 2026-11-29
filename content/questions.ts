@@ -1,4 +1,5 @@
 import type { QuestionSet } from "./types";
+import { library } from "./library";
 import python from "./questions/python";
 import dsa from "./questions/data-structures-algorithms";
 import oop from "./questions/oop-solid";
@@ -135,10 +136,10 @@ export const questionSets: QuestionSet[] = [
     description: "Joins, grouping, NULLs, window functions, indexes, transactions and schema design.",
     questions: sql,
     resources: [
-      { title: "LeetCode — SQL 50", url: "https://leetcode.com/studyplan/top-sql-50/", note: "Fifty SQL interview problems, mostly easy with some medium. Free; needs a LeetCode account." },
-      { title: "PostgreSQL Exercises", url: "https://pgexercises.com/questions/basic/", note: "Interactive exercises on joins and aggregates (including window functions) in the browser. Free, no account." },
+      library["leetcode-sql-50"],
+      library["pg-exercises"],
       { title: "DevInterview — SQL interview questions", url: `${DI}/sql-interview-questions`, note: "About 15 questions with answers are free in the GitHub README; the rest are on devinterview.io and mostly premium." },
-      { title: "Use The Index, Luke — Anatomy of an index", url: "https://use-the-index-luke.com/sql/anatomy", note: "The clearest free explanation of how indexes work, for performance questions." },
+      library["use-the-index-luke"],
     ],
   },
   {

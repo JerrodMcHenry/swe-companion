@@ -1,4 +1,5 @@
 import type { Link, Pattern, Problem } from "./types";
+import { library } from "./library";
 
 const lc = (slug: string) => `https://leetcode.com/problems/${slug}/`;
 const nc = (id: string): Link => ({ title: "NeetCode video", url: `https://www.youtube.com/watch?v=${id}` });
@@ -16,6 +17,7 @@ export const patterns: Pattern[] = [
   { name: "Binary search", resource: { title: "Binary search overview", url: `${HI}/binary-search/overview`, note: "Hello Interview: classic binary search; the next pages cover binary search on the answer. Free pages." } },
   { name: "Linked list", resource: { title: "Linked list overview", url: `${HI}/linked-list/overview`, note: "Hello Interview: dummy nodes, fast and slow pointers. Free page." } },
   { name: "Trees", resource: { title: "Tree cheatsheet", url: `${TIH}/tree/`, note: "Tech Interview Handbook: traversals, BST properties and practice problems. Free." } },
+  { name: "Tries", resource: { title: "Trie cheatsheet", url: `${TIH}/trie/`, note: "Tech Interview Handbook: when a trie beats a hash map, techniques and practice problems. Free." } },
   { name: "Heap", resource: { title: "Heap cheatsheet", url: `${TIH}/heap/`, note: "Tech Interview Handbook: when to use a heap (such as top-k) and practice problems. Free." } },
   { name: "Graphs", resource: { title: "Graph cheatsheet", url: `${TIH}/graph/`, note: "Tech Interview Handbook: BFS, DFS and topological sort. Free." } },
   { name: "Backtracking", resource: { title: "Backtracking overview", url: `${HI}/backtracking/overview`, note: "Hello Interview: exploring and pruning the solution space, with walkthroughs. Free page." } },
@@ -26,7 +28,7 @@ export const patterns: Pattern[] = [
   { name: "Union-find & shortest paths", resource: { title: "Disjoint Set Union", url: "https://cp-algorithms.com/data_structures/disjoint_set_union.html", note: "cp-algorithms: path compression and union by size. Read the first sections only." } },
   { name: "Design problems", resource: { title: "Awesome Low-Level Design — problems", url: "https://github.com/ashishps1/awesome-low-level-design#-low-level-design-interview-problems", note: "Common design problems with solutions. Free." } },
   { name: "Concurrency", resource: { title: "OSTEP — Condition variables", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf", note: "One 19-page chapter of Operating Systems: Three Easy Pieces on making a thread wait for another, with producer-consumer examples. Free PDF." } },
-  { name: "SQL", resource: { title: "LeetCode — SQL 50", url: "https://leetcode.com/studyplan/top-sql-50/", note: "SQL interview problems, mostly easy with some medium. Free; needs a LeetCode account." } },
+  { name: "SQL", resource: library["leetcode-sql-50"] },
   { name: "JavaScript", resource: { title: "LeetCode — 30 Days of JavaScript", url: "https://leetcode.com/studyplan/30-days-of-javascript/", note: "Closures, promises and timing problems such as debounce. Free; needs a LeetCode account." } },
 ];
 
@@ -50,15 +52,15 @@ export const problems: Problem[] = [
   { name: "Subarray Sum Equals K", url: lc("subarray-sum-equals-k"), difficulty: "Medium", pattern: "Prefix sum", priority: "Core", explanation: nc("fFVZt-6sgyo"), employers: {google: "Core",amazon: "Core",meta: "Core","growth-stage": "Core"} },
   { name: "Daily Temperatures", url: lc("daily-temperatures"), difficulty: "Medium", pattern: "Stack", priority: "Important", explanation: nc("cTBiBSnjO3c"), employers: {google: "Important","established-tech": "Important"} },
   { name: "Min Stack", url: lc("min-stack"), difficulty: "Medium", pattern: "Stack", priority: "Important", explanation: nc("qkLl7nAwDPo"), employers: { "jane-street": "Important",perplexity: "Important",google: "Important",amazon: "Important"} },
-  { name: "Valid Parentheses", url: lc("valid-parentheses"), difficulty: "Easy", pattern: "Stack", priority: "Important", explanation: nc("WTzjTskDFMg"), employers: { "citadel-securities": "Important",amazon: "Important",meta: "Important",apple: "Important",microsoft: "Important","growth-stage": "Important","established-tech": "Important",enterprise: "Important",other: "Important"} },
+  { name: "Valid Parentheses", url: lc("valid-parentheses"), difficulty: "Easy", pattern: "Stack", priority: "Core", explanation: nc("WTzjTskDFMg"), employers: { "citadel-securities": "Important",amazon: "Important",meta: "Important",apple: "Important",microsoft: "Important","growth-stage": "Important","established-tech": "Important",enterprise: "Important",other: "Important"} },
   { name: "Evaluate Reverse Polish Notation", url: lc("evaluate-reverse-polish-notation"), difficulty: "Medium", pattern: "Stack", priority: "Important", explanation: nc("iu0082c4HDE"), employers: {meta: "Important"} },
   { name: "Search in Rotated Sorted Array", url: lc("search-in-rotated-sorted-array"), difficulty: "Medium", pattern: "Binary search", priority: "Important", explanation: nc("U8XENwh8Oy8"), employers: {perplexity: "Important",google: "Core",amazon: "Important",microsoft: "Important"} },
   { name: "Koko Eating Bananas", url: lc("koko-eating-bananas"), difficulty: "Medium", pattern: "Binary search", priority: "Important", explanation: nc("U2SozAs9RzA"), employers: {google: "Core"} },
   { name: "Find First and Last Position of Element in Sorted Array", url: lc("find-first-and-last-position-of-element-in-sorted-array"), difficulty: "Medium", pattern: "Binary search", priority: "Important", explanation: nc("4sQL7R5ySUU"), employers: {meta: "Important"} },
   { name: "Find Minimum in Rotated Sorted Array", url: lc("find-minimum-in-rotated-sorted-array"), difficulty: "Medium", pattern: "Binary search", priority: "Important", explanation: nc("nIVW4P8b1VA"), employers: {meta: "Important"} },
   { name: "Search Insert Position", url: lc("search-insert-position"), difficulty: "Easy", pattern: "Binary search", priority: "Important", explanation: nc("K-RYzDZkzCI"), employers: {microsoft: "Important",other: "Important"} },
-  { name: "Binary Search", url: lc("binary-search"), difficulty: "Easy", pattern: "Binary search", priority: "Important", explanation: nc("s4DPM8ct1pI"), employers: {other: "Important"} },
-  { name: "Reverse Linked List", url: lc("reverse-linked-list"), difficulty: "Easy", pattern: "Linked list", priority: "Important", explanation: nc("G0_I-ZF0S38"), employers: {google: "Important",amazon: "Important",apple: "Important",microsoft: "Important"} },
+  { name: "Binary Search", url: lc("binary-search"), difficulty: "Easy", pattern: "Binary search", priority: "Core", explanation: nc("s4DPM8ct1pI"), employers: {other: "Important"} },
+  { name: "Reverse Linked List", url: lc("reverse-linked-list"), difficulty: "Easy", pattern: "Linked list", priority: "Core", explanation: nc("G0_I-ZF0S38"), employers: {google: "Important",amazon: "Important",apple: "Important",microsoft: "Important"} },
   { name: "Linked List Cycle", url: lc("linked-list-cycle"), difficulty: "Easy", pattern: "Linked list", priority: "Important", explanation: nc("gBTe7lFR3vc"), employers: {google: "Important"} },
   { name: "LRU Cache", url: lc("lru-cache"), difficulty: "Medium", pattern: "Linked list", priority: "Important", explanation: nc("7ABFKPK2hD4"), employers: { "jump-trading": "Core", optiver: "Core", "hudson-river-trading": "Core", "citadel-securities": "Core", "jane-street": "Core",perplexity: "Important",amazon: "Important",microsoft: "Important"} },
   { name: "Merge Two Sorted Lists", url: lc("merge-two-sorted-lists"), difficulty: "Easy", pattern: "Linked list", priority: "Important", explanation: nc("XIdigk956u0"), employers: {meta: "Important"} },
@@ -69,6 +71,7 @@ export const problems: Problem[] = [
   { name: "Binary Tree Right Side View", url: lc("binary-tree-right-side-view"), difficulty: "Medium", pattern: "Trees", priority: "Important", explanation: nc("d4zLyf32e3I"), employers: {meta: "Core"} },
   { name: "Lowest Common Ancestor of a Binary Search Tree", url: lc("lowest-common-ancestor-of-a-binary-search-tree"), difficulty: "Medium", pattern: "Trees", priority: "Important", explanation: nc("gs2LMfuOR9k"), employers: {meta: "Core"} },
   { name: "Maximum Depth of Binary Tree", url: lc("maximum-depth-of-binary-tree"), difficulty: "Easy", pattern: "Trees", priority: "Important", explanation: nc("hTM3phVI6YQ"), employers: {apple: "Important","early-stage-startups": "Optional","growth-stage": "Important","established-tech": "Important",enterprise: "Optional",other: "Important"} },
+  { name: "Implement Trie (Prefix Tree)", url: lc("implement-trie-prefix-tree"), difficulty: "Medium", pattern: "Tries", priority: "Important", explanation: nc("oobqoCJlHA0") },
   { name: "Kth Largest Element in an Array", url: lc("kth-largest-element-in-an-array"), difficulty: "Medium", pattern: "Heap", priority: "Important", explanation: nc("XEmy13g1Qxc"), employers: { "jump-trading": "Important", "hudson-river-trading": "Important", "citadel-securities": "Core",google: "Core",amazon: "Important",microsoft: "Optional"} },
   { name: "Merge k Sorted Lists", url: lc("merge-k-sorted-lists"), difficulty: "Hard", pattern: "Heap", priority: "Important", explanation: nc("q5a5OiGbT6Q"), employers: { optiver: "Important", "hudson-river-trading": "Important",google: "Core"} },
   { name: "Top K Frequent Elements", url: lc("top-k-frequent-elements"), difficulty: "Medium", pattern: "Heap", priority: "Core", explanation: nc("YPTqKIgVk-k"), employers: { optiver: "Important", "citadel-securities": "Core",perplexity: "Core",amazon: "Core",apple: "Important","early-stage-startups": "Important","ai-startups": "Core","growth-stage": "Core","established-tech": "Core",enterprise: "Core",other: "Core"} },
@@ -83,10 +86,14 @@ export const problems: Problem[] = [
   { name: "Word Search", url: lc("word-search"), difficulty: "Medium", pattern: "Backtracking", priority: "Important", explanation: nc("pfiQ_PS1g8E"), employers: {google: "Core"} },
   { name: "Permutations", url: lc("permutations"), difficulty: "Medium", pattern: "Backtracking", priority: "Important", explanation: nc("s7AvT7cGdSo"), employers: {meta: "Important"} },
   { name: "Generate Parentheses", url: lc("generate-parentheses"), difficulty: "Medium", pattern: "Backtracking", priority: "Important", explanation: nc("s9fokUqJ76A"), employers: {microsoft: "Core"} },
-  { name: "House Robber", url: lc("house-robber"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Important", explanation: nc("73r3KWiEvyk"), employers: {google: "Important",amazon: "Important"} },
+  { name: "House Robber", url: lc("house-robber"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Core", explanation: nc("73r3KWiEvyk"), employers: {google: "Important",amazon: "Important"} },
   { name: "Coin Change", url: lc("coin-change"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Important", explanation: nc("H9bfqozjoqs"), employers: {google: "Important",amazon: "Important",microsoft: "Optional"} },
+  { name: "Unique Paths", url: lc("unique-paths"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Important", explanation: nc("IlEsdxuD4lY") },
+  { name: "Partition Equal Subset Sum", url: lc("partition-equal-subset-sum"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Important", explanation: nc("IsvocB5BJhw") },
+  { name: "Longest Common Subsequence", url: lc("longest-common-subsequence"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Optional", explanation: nc("Ua0GhsJSlWM") },
   { name: "Climbing Stairs", url: lc("climbing-stairs"), difficulty: "Easy", pattern: "Dynamic programming", priority: "Optional", explanation: nc("Y0lT9Fck7qI"), employers: {meta: "Optional"} },
   { name: "Maximum Subarray", url: lc("maximum-subarray"), difficulty: "Medium", pattern: "Dynamic programming", priority: "Optional", explanation: nc("5WZl3MMT0Eg"), employers: {meta: "Optional"} },
+  { name: "Merge Intervals", url: lc("merge-intervals"), difficulty: "Medium", pattern: "Intervals", priority: "Core", explanation: nc("44H3cEC2fFM") },
   { name: "Insert Interval", url: lc("insert-interval"), difficulty: "Medium", pattern: "Intervals", priority: "Core", explanation: nc("A8NUOmlwOlM"), employers: { "jump-trading": "Important", "citadel-securities": "Important",perplexity: "Important",google: "Core",amazon: "Important",microsoft: "Core"} },
   { name: "Non-overlapping Intervals", url: lc("non-overlapping-intervals"), difficulty: "Medium", pattern: "Intervals", priority: "Important", explanation: nc("nONCGxWoUfM"), employers: {google: "Core",meta: "Important"} },
   { name: "Sort an Array", url: lc("sort-an-array"), difficulty: "Medium", pattern: "Sorting", priority: "Important", explanation: nc("MsYZSinhuFo"), employers: {perplexity: "Important",microsoft: "Core"} },
