@@ -20,6 +20,8 @@ const topic: Topic = {
   practice: ["sqlbolt", "pg-exercises", "leetcode-sql-50"],
   practiceNote: "Then give one of your own projects a PostgreSQL schema with constraints, one index you can justify and one transaction.",
   books: ["cmu-15445", "ddia-2e"],
+  start: { watch: "cs50-sql-querying", read: "postgres-tutorial", practice: "sqlbolt" },
+  howToUse: "The CS50 lectures cover queries, joins and indexes; isolation levels are covered by the Kleppmann talk and the PostgreSQL isolation page. Practise in order of difficulty: SQLBolt, then PostgreSQL Exercises, then LeetCode SQL 50.",
   interview: [
     { title: "SQL & Databases questions", href: "/questions/sql-databases", detail: "Questions with answers on SQL, database design, performance and transactions." },
     { title: "Performance & transactions", href: "/questions/sql-databases?group=Performance+%26+transactions", detail: "Indexes, isolation levels and locking." },

@@ -33,6 +33,8 @@ export default async function LearnPage({ params }: Props) {
   return <PathView career={c} level={level || !visiblePath(c.entry) ? "advanced" : "entry"} />;
 }
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 const groups: Career["group"][] = ["Software engineering", "Data and AI", "Customer-facing engineering", "Specialized engineering"];
 
 function Landing() {
@@ -67,10 +69,10 @@ function Landing() {
           {visibleCareers.length === 0 && <span className="small faint">Career paths are added as their topics are verified.</span>}
         </div>
         <div className="topics">
-          {topics.map((t) => (
+          {[...topics].sort((a, b) => a.title.localeCompare(b.title)).map((t) => (
             <Link key={t.slug} href={`/learn/topics/${t.slug}`}>
               <span>{t.title}</span>
-              <span className="c">{careersUsing(t.slug).length > 0 ? `${careersUsing(t.slug).length} paths` : `${t.watch.length} videos`}</span>
+              <span className="c">{plural(careersUsing(t.slug).length, "path")}</span>
             </Link>
           ))}
         </div>

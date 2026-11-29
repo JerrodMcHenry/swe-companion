@@ -71,7 +71,7 @@ export default function ProblemTable({ problems, patterns, employers }: { proble
           <a className="link" href={pattern.resource.url} target="_blank" rel="noreferrer">
             {pattern.resource.title} ↗
           </a>{" "}
-          <span className="faint">— {pattern.resource.note}</span>
+          <span className="faint">— {pattern.resource.note}{"access" in pattern.resource && ` ${pattern.resource.access}.`}</span>
         </p>
       )}
 

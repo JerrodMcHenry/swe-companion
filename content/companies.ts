@@ -93,6 +93,26 @@ export const categoryCatalog: Record<CategoryKey, { title: string; href: string;
   "ml-serving": { title: "Model Serving & Deployment", href: "/questions/ml-system-design?group=Serving", detail: "Batch versus online inference, low latency and safe rollouts." },
   "ml-monitoring": { title: "Production ML: Monitoring & Drift", href: "/questions/ml-system-design?group=Monitoring", detail: "What to monitor, data and concept drift, retraining and degradation." },
   "customer-communication": { title: "Stakeholder Communication", href: "/questions/customer-scenarios?group=Communication+%26+ownership", detail: "Explaining trade-offs, pushing back and owning outcomes." },
+  "infra-linux": { title: "Linux & Troubleshooting", href: "/questions/infrastructure-reliability?group=Linux+%26+troubleshooting", detail: "Diagnosing slow or failing hosts and services from a shell." },
+  "infra-kubernetes": { title: "Containers & Kubernetes", href: "/questions/infrastructure-reliability?group=Containers+%26+Kubernetes", detail: "Pods, deployments, services and debugging failing workloads." },
+  "infra-cicd": { title: "CI/CD & Infrastructure as Code", href: "/questions/infrastructure-reliability?group=CI/CD+%26+infrastructure+as+code", detail: "Pipelines, deployment strategies, Terraform state and drift." },
+  "infra-reliability": { title: "Reliability & Incidents", href: "/questions/infrastructure-reliability?group=Reliability+%26+incidents", detail: "SLOs, error budgets, incident response and capacity." },
+  "infra-cloud": { title: "Cloud & Networking", href: "/questions/infrastructure-reliability?group=Cloud+%26+networking", detail: "IAM, VPCs, load balancers and DNS in a cloud." },
+  "appsec-web": { title: "Web Vulnerabilities", href: "/questions/application-security?group=Web+vulnerabilities", detail: "Injection, XSS, SSRF and access control: how they work and how to fix them." },
+  "appsec-design": { title: "Secure Design & Threat Modeling", href: "/questions/application-security?group=Secure+design+%26+threat+modeling", detail: "Threat-modeling a feature and reviewing a design." },
+  "appsec-review": { title: "Security Code Review", href: "/questions/application-security?group=Code+review", detail: "Spotting and fixing vulnerable code, and triaging scanner findings." },
+  "appsec-supply": { title: "API & Supply-Chain Security", href: "/questions/application-security?group=API+%26+supply+chain", detail: "OWASP API risks, dependencies, SBOMs and leaked secrets." },
+  "appsec-program": { title: "AppSec Program", href: "/questions/application-security?group=AppSec+program", detail: "Secure SDLC, CI security gates and vulnerability prioritisation." },
+  "mobile-platform": { title: "Mobile Platform Fundamentals", href: "/questions/mobile?group=Platform+fundamentals", detail: "Lifecycle, threading and memory on iOS and Android." },
+  "mobile-ui": { title: "Mobile UI & State", href: "/questions/mobile?group=UI+%26+state", detail: "SwiftUI, Jetpack Compose and cross-platform state." },
+  "mobile-data": { title: "Mobile Data & Networking", href: "/questions/mobile?group=Data+%26+networking", detail: "APIs, local storage, offline-first and poor networks." },
+  "mobile-architecture": { title: "Mobile Architecture & Performance", href: "/questions/mobile?group=Architecture+%26+performance", detail: "MVVM, unidirectional data flow, startup time and mobile system design." },
+  "mobile-release": { title: "Mobile Security, Testing & Release", href: "/questions/mobile?group=Security,+testing+%26+release", detail: "Secure storage, tests, signing and staged rollouts." },
+  "embedded-c": { title: "C & Memory", href: "/questions/embedded?group=C+%26+memory", detail: "Pointers, volatile, bit manipulation and memory layout." },
+  "embedded-mcu": { title: "Microcontrollers & Peripherals", href: "/questions/embedded?group=Microcontrollers+%26+peripherals", detail: "Registers, GPIO, UART, SPI and I2C." },
+  "embedded-realtime": { title: "Interrupts & Real-Time", href: "/questions/embedded?group=Interrupts+%26+real-time", detail: "ISRs, RTOS scheduling, priority inversion and timing." },
+  "embedded-debugging": { title: "Debugging & Bring-Up", href: "/questions/embedded?group=Debugging+%26+bring-up", detail: "Debuggers, logic analyzers and bringing up new hardware." },
+  "embedded-design": { title: "Firmware Design", href: "/questions/embedded?group=Design", detail: "Designing small firmware components." },
 };
 
 // Role skills appended at employers whose interview does not change by role.
@@ -110,6 +130,10 @@ const roleDefaults: Partial<Record<RoleSlug, CategoryKey[]>> = {
   "solutions-engineer": ["customer-discovery", "solutions-demos", "customer-practical", "solutions-integration", "auth", "api-design", "debugging", "solutions-objections", "system-design", "networking", "customer-communication", "behavioral"],
   "data-engineer": ["sql", "analytical-sql", "python", "data-modeling", "data-pipelines", "data-practical", "data-processing", "data-quality", "data-system-design", "coding", "behavioral"],
   "machine-learning-engineer": ["coding", "python", "ml-fundamentals", "ml-evaluation", "ml-features", "ml-practical", "ml-system-design", "ml-serving", "ml-monitoring", "behavioral"],
+  "infrastructure-reliability-engineer": ["infra-linux", "infra-kubernetes", "infra-reliability", "infra-cicd", "infra-cloud", "coding", "system-design", "networking", "behavioral"],
+  "application-security-engineer": ["appsec-review", "appsec-web", "appsec-design", "appsec-supply", "auth", "appsec-program", "coding", "behavioral"],
+  "mobile-engineer": ["coding", "mobile-platform", "mobile-ui", "mobile-data", "mobile-architecture", "mobile-release", "projects", "behavioral"],
+  "embedded-firmware-engineer": ["embedded-c", "embedded-mcu", "embedded-realtime", "embedded-debugging", "coding", "embedded-design", "os-memory", "behavioral"],
 };
 
 const defaultRoles: RoleSlug[] = ["software-engineer", "backend-engineer", "full-stack-engineer"];

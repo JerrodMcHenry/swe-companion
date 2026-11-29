@@ -23,7 +23,7 @@ export default async function QuestionSetPage({ params }: Props) {
       <div className="rlist">
         {set.resources.map((r) => (
           <a key={r.url} href={r.url} target="_blank" rel="noreferrer">
-            <span className="t">{r.title} ↗</span> <span className="d">— {r.note}</span>
+            <span className="t">{r.title} ↗</span> <span className="d">— {r.note}{"access" in r && ` ${r.access}.`}</span>
           </a>
         ))}
         {set.slug === "data-structures-algorithms" && (

@@ -37,6 +37,10 @@ export const roles = [
   { slug: "forward-deployed-engineer", title: "Forward Deployed Engineer", also: "Forward Deployed Software Engineer" },
   { slug: "solutions-engineer", title: "Solutions Engineer", also: "Solutions Architect, Sales Engineer, Solutions Consultant, Customer Engineer, Applied AI Architect" },
   { slug: "quant-developer", title: "Quantitative Developer", also: "Quant Developer, Algorithm Developer, C++ / Trading Systems / Low-Latency Engineer" },
+  { slug: "infrastructure-reliability-engineer", title: "Infrastructure & Reliability Engineer", also: "DevOps Engineer, Platform Engineer, Site Reliability Engineer, SRE, Cloud Engineer, Infrastructure Engineer" },
+  { slug: "application-security-engineer", title: "Application Security Engineer", also: "AppSec Engineer, Product Security Engineer, Software Security Engineer, Security Engineer (application)" },
+  { slug: "mobile-engineer", title: "Mobile Engineer", also: "iOS Engineer, Android Engineer, Mobile Developer, iOS Developer, Android Developer, React Native Developer, Flutter Developer" },
+  { slug: "embedded-firmware-engineer", title: "Embedded & Firmware Engineer", also: "Embedded Software Engineer, Firmware Engineer, Embedded Systems Engineer" },
 ] as const;
 
 export type RoleSlug = (typeof roles)[number]["slug"];
@@ -56,6 +60,10 @@ export const categoryKeys = [
   "solutions-demos", "solutions-integration", "solutions-objections", "customer-practical",
   "analytical-sql", "data-modeling", "data-pipelines", "data-processing", "data-quality", "data-system-design", "data-practical",
   "ml-fundamentals", "ml-features", "ml-evaluation", "ml-practical", "ml-system-design", "ml-serving", "ml-monitoring",
+  "infra-linux", "infra-kubernetes", "infra-cicd", "infra-reliability", "infra-cloud",
+  "appsec-web", "appsec-design", "appsec-review", "appsec-supply", "appsec-program",
+  "mobile-platform", "mobile-ui", "mobile-data", "mobile-architecture", "mobile-release",
+  "embedded-c", "embedded-mcu", "embedded-realtime", "embedded-debugging", "embedded-design",
 ] as const;
 export type CategoryKey = (typeof categoryKeys)[number];
 
@@ -128,8 +136,9 @@ export type LearningResource = Resource & {
   level?: "Entry" | "Intermediate" | "Advanced";
 };
 
-// A shared learning topic (content/topics/<slug>.ts). Lists hold library ids; the first item in each list is the
-// recommended starting point. A topic file exists only when the topic is complete and verified.
+// A shared learning topic (content/topics/<slug>.ts). Lists hold library ids, ordered by usefulness. `start` names the
+// recommended starting point in a list only where one resource is clearly the best place to begin. A topic file
+// exists only when the topic is complete and verified.
 export type Topic = {
   slug: string; // /learn/topics/<slug>
   title: string;
@@ -141,13 +150,17 @@ export type Topic = {
   read: string[];
   practice: string[];
   books?: string[]; // optional deeper study, including paid
+  start?: { watch?: string; read?: string; practice?: string }; // intentional "Start here" picks
+  howToUse?: string; // one or two sentences on how the resources relate (alternatives, complements, what covers what)
   practiceNote?: string; // one line for a suggested exercise that is not a link
   interview: { title: string; href: string; detail: string }[]; // links into question sets and problems
   checked: string; // date the resources were last verified (not a human expert review)
 };
 
-// A learning path: an ordered list of shared topics, each with why it matters for this career.
-export type LearningPath = { steps: { topic: string; why: string }[]; draft?: boolean };
+// A learning path: an ordered list of shared topics, each with why it matters for this career. A step can instead
+// offer alternatives (`choose`, e.g. one backend language): the user picks one, never all of them.
+export type PathStep = { topic: string; why: string } | { choose: string[]; title: string; why: string };
+export type LearningPath = { steps: PathStep[]; draft?: boolean };
 
 export type Career = {
   slug: string; // /learn/<slug>

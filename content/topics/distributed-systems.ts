@@ -20,6 +20,8 @@ const topic: Topic = {
   read: ["kleppmann-ds-notes", "hodges-young-bloods", "aws-timeouts-retries"],
   practice: ["gossip-glomers", "mit-6-5840-labs"],
   books: ["ddia-2e"],
+  start: { watch: "kleppmann-ds-intro", read: "hodges-young-bloods", practice: "gossip-glomers" },
+  howToUse: "The Kleppmann videos and lecture notes are the same course in two formats: pick one. Brooker's talk and article cover retries and backoff in production, which the course treats briefly.",
   interview: [
     { title: "System Design: Scaling & reliability", href: "/questions/system-design?group=Scaling+%26+reliability", detail: "Scaling databases, latency and throughput, CAP and service boundaries." },
     { title: "System Design: Building blocks", href: "/questions/system-design?group=Building+blocks", detail: "Load balancers, caches, CDNs and message queues." },

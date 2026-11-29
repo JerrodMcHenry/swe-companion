@@ -34,8 +34,9 @@ export default function Home() {
           <h2 className="label">Prepare by role</h2>
           <div className="pills">
             {companyRoles(general).map((r) => (
-              <Link key={r.slug} className="pill" href={r.slug === "software-engineer" ? "/companies/other" : `/companies/other/${r.slug}`}>
-                {r.title}
+              // Short labels keep 14 roles compact under the "Prepare by role" heading; the full title stays the accessible name.
+              <Link key={r.slug} className="pill" href={r.slug === "software-engineer" ? "/companies/other" : `/companies/other/${r.slug}`} aria-label={`${r.title} interview prep`}>
+                {r.title.replace(/ Engineer$/, "")}
               </Link>
             ))}
           </div>

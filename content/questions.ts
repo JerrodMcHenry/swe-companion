@@ -25,6 +25,10 @@ import frontendSystemDesign from "./questions/frontend-system-design";
 import dataEngineering from "./questions/data-engineering";
 import mlFundamentals from "./questions/ml-fundamentals";
 import mlSystemDesign from "./questions/ml-system-design";
+import infrastructureReliability from "./questions/infrastructure-reliability";
+import applicationSecurity from "./questions/application-security";
+import mobile from "./questions/mobile";
+import embedded from "./questions/embedded";
 
 const TIH = "https://www.techinterviewhandbook.org";
 const DI = "https://github.com/Devinterview-io";
@@ -223,7 +227,7 @@ export const questionSets: QuestionSet[] = [
     questions: react,
     resources: [
       { title: "React interview questions (sudheerj)", url: "https://github.com/sudheerj/reactjs-interview-questions", note: "A widely used free list of React questions with answers. Some answers cover older class-component APIs; prefer the current React docs." },
-      { title: "React docs — You Might Not Need an Effect", url: "https://react.dev/learn/you-might-not-need-an-effect", note: "Official guidance behind many useEffect questions." },
+      library["react-dev-no-effect"],
     ],
   },
   {
@@ -243,9 +247,9 @@ export const questionSets: QuestionSet[] = [
     questions: frontendSystemDesign,
     resources: [
       { title: "Front End Interview Handbook", url: "https://www.frontendinterviewhandbook.com/introduction", note: "The clearest map of frontend interview formats: JavaScript utility functions, UI components, quiz questions and system design. Free (the site promotes GreatFrontEnd)." },
-      { title: "GreatFrontEnd — Front End System Design Playbook", url: "https://www.greatfrontend.com/front-end-system-design-playbook", note: "The RADIO framework and guide chapters are free to read without an account; of the practice questions, only Autocomplete and News Feed are free. JavaScript and UI coding questions have free prompts and tests; many solutions are premium." },
-      { title: "web.dev — Web Vitals", url: "https://web.dev/articles/vitals", note: "Google's definitions and thresholds for LCP, INP and CLS, with linked optimization guides. Free." },
-      { title: "WAI-ARIA Authoring Practices — Patterns", url: "https://www.w3.org/WAI/ARIA/apg/patterns/", note: "Keyboard and ARIA behavior for comboboxes, tabs, dialogs and menus, with working examples: the reference for accessible component exercises. Free." },
+      library["gfe-fsd-playbook"],
+      library["web-dev-vitals"],
+      library["wai-apg-patterns"],
     ],
   },
   {
@@ -298,6 +302,34 @@ export const questionSets: QuestionSet[] = [
       { title: "AI Engineering Field Guide — FDE role analysis", url: "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/role/06-fde.md", note: "Analysis of FDE job listings: growth, responsibilities and the skills employers ask for. Describes job expectations, not interview content. Free." },
       { title: "AWS — Landing your early cloud career role: presentation skills", url: "https://aws.amazon.com/blogs/training-and-certification/landing-your-early-cloud-career-role-blog-3-sharpening-your-presentation-skills/", note: "Official AWS Training and Certification advice (2021) for early-career solutions architect candidates: presenting technical content to technical and non-technical audiences. Blog 2 in the series covers the technical toolkit. Free." },
     ],
+  },
+  {
+    slug: "infrastructure-reliability",
+    title: "Infrastructure & Reliability",
+    description: "Linux troubleshooting, containers and Kubernetes, CI/CD and infrastructure as code, reliability and incidents, cloud networking.",
+    questions: infrastructureReliability,
+    resources: [library["google-nalsd-interviewing"], library["sre-workbook-nalsd"], library["sadservers"], library["devops-exercises"]],
+  },
+  {
+    slug: "application-security",
+    title: "Application Security",
+    description: "Web vulnerabilities, secure design and threat modeling, security code review, API and supply-chain security, running an AppSec program.",
+    questions: applicationSecurity,
+    resources: [library["owasp-secure-code-review"], library["owasp-threat-modeling-cheat-sheet"], library["owasp-api-security-project"], library["portswigger-learning-paths"]],
+  },
+  {
+    slug: "mobile",
+    title: "Mobile Engineering",
+    description: "iOS, Android and cross-platform fundamentals, UI and state, data and networking, architecture and performance, security, testing and release.",
+    questions: mobile,
+    resources: [library["weeebox-mobile-system-design"], library["android-app-architecture"], library["owasp-masvs"]],
+  },
+  {
+    slug: "embedded",
+    title: "Embedded & Firmware",
+    description: "C and memory, microcontrollers and peripherals, interrupts and real-time behaviour, debugging and bring-up, firmware design.",
+    questions: embedded,
+    resources: [library["interrupt-cortex-m-exceptions"], library["interrupt-hardfault-debug"], library["freertos-kernel-book"], library["beej-c"]],
   },
 ];
 

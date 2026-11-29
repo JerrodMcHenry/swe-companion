@@ -41,6 +41,31 @@ export default function PathView({ career, level }: { career: Career; level: "en
       </div>
       <ol className="list">
         {path.steps.map((s, i) => {
+          // A choice: the user picks one of several alternative topics (for example one backend language).
+          if ("choose" in s) {
+            return (
+              <li key={s.title} className="row">
+                <span className="qn">{i + 1}</span>
+                <div className="grow">
+                  <div className="t">{s.title}</div>
+                  <div className="why">{s.why}</div>
+                  <div className="used" style={{ marginTop: 8 }}>
+                    <span>Choose one:</span>
+                    {s.choose.map((slug) => {
+                      const t = getTopic(slug);
+                      return t ? (
+                        <Link key={slug} href={`/learn/topics/${slug}`}>
+                          {t.title}
+                        </Link>
+                      ) : (
+                        <span key={slug}>{slug} (not written yet)</span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </li>
+            );
+          }
           const topic = getTopic(s.topic);
           const body = (
             <>
@@ -49,7 +74,7 @@ export default function PathView({ career, level }: { career: Career; level: "en
                 <div className="t">{topic?.title ?? `${s.topic} (not written yet)`}</div>
                 <div className="why">{s.why}</div>
               </div>
-              {topic && <span className="vc">{topic.watch.length} videos</span>}
+              {topic && topic.watch.length > 0 && <span className="vc">{topic.watch.length === 1 ? "1 video" : `${topic.watch.length} videos`}</span>}
               {topic && <span className="go" aria-hidden="true">›</span>}
             </>
           );

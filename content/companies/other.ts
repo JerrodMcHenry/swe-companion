@@ -5,7 +5,7 @@ const company: Company = {
   name: "General preparation",
   group: "Types of Employer",
   icon: "document",
-  roles: ["software-engineer", "backend-engineer", "frontend-engineer", "full-stack-engineer", "data-engineer", "machine-learning-engineer", "ai-engineer", "forward-deployed-engineer", "solutions-engineer", "quant-developer"],
+  roles: ["software-engineer", "backend-engineer", "frontend-engineer", "full-stack-engineer", "data-engineer", "machine-learning-engineer", "ai-engineer", "forward-deployed-engineer", "solutions-engineer", "quant-developer", "infrastructure-reliability-engineer", "application-security-engineer", "mobile-engineer", "embedded-firmware-engineer"],
   tagline: "For any employer, including small and midsize businesses, or a specific job posting: prioritize from the posting and the format your recruiter confirms",
   card: "Any employer or a specific posting: balanced coding, practical and behavioral preparation.",
   facts: [

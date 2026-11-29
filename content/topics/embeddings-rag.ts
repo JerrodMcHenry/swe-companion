@@ -18,6 +18,8 @@ const topic: Topic = {
   read: ["anthropic-contextual-retrieval", "hf-advanced-rag"],
   practice: ["hf-faiss-semantic-search", "claude-cookbook-rag"],
   books: ["huyen-ai-engineering"],
+  start: { watch: "3b1b-transformers", read: "anthropic-contextual-retrieval", practice: "hf-faiss-semantic-search" },
+  howToUse: "3Blue1Brown explains what embeddings are; the RAG From Scratch playlist and both articles cover retrieval pipelines. Retrieval evaluation is covered by the Claude notebook; index freshness and document permissions are not covered in depth by any of these resources.",
   interview: [
     { title: "AI Engineering: RAG", href: "/questions/ai-engineering?group=RAG", detail: "Chunking, hybrid search, reranking, grounding and evaluation." },
     { title: "AI Engineering: LLM fundamentals", href: "/questions/ai-engineering?group=LLM+fundamentals", detail: "Tokens, embeddings, context windows and sampling." },

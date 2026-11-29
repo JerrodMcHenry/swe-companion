@@ -21,7 +21,7 @@ function Access({ r }: { r: LearningResource }) {
   return <span className={`tag ${accessClass[r.access]}`}>{r.access}</span>;
 }
 
-// One resource list. The first item is the recommended starting point; the rest are alternatives.
+// One resource list, ordered by usefulness. `start` marks the recommended starting point where the topic names one.
 function Resources({ title, ids, note, start }: { title: string; ids: string[]; note?: string; start?: string }) {
   return (
     <section>
@@ -30,13 +30,13 @@ function Resources({ title, ids, note, start }: { title: string; ids: string[]; 
         {note && <span className="small faint">{note}</span>}
       </div>
       <div className="list">
-        {ids.map((id, i) => {
+        {ids.map((id) => {
           const r = library[id];
           return (
             <a key={id} className="res" href={r.url} target="_blank" rel="noreferrer">
               <div className="grow">
                 <div className="t">
-                  {r.title} ↗{i === 0 && start && <span className="tag start">{start}</span>}
+                  {r.title} ↗{id === start && <span className="tag start">Start here</span>}
                 </div>
                 <div className="why">
                   {r.by} · {r.note}
@@ -84,18 +84,19 @@ export default async function TopicPage({ params }: Props) {
             <li key={k}>{k}</li>
           ))}
         </ul>
+        {t.howToUse && <p className="small muted" style={{ marginTop: 12 }}>{t.howToUse}</p>}
       </section>
 
       <section>
         <div className="sechead">
           <h2 className="label">Watch</h2>
-          <span className="small faint">Pick one to start; the others go deeper.</span>
+          <span className="small faint">Free. You don't need to watch them all.</span>
         </div>
         {t.watch.length === 0 ? (
           <p className="small muted">{t.noVideo}</p>
         ) : (
           <div className="list">
-            {t.watch.map((id, i) => {
+            {t.watch.map((id) => {
               const v = library[id];
               const length = v.kind === "Video" ? v.duration : v.kind === "Playlist" ? `${v.videos} videos` : "Course";
               return (
@@ -108,7 +109,7 @@ export default async function TopicPage({ params }: Props) {
                   </span>
                   <div className="grow">
                     <div className="t">
-                      {v.title} ↗{i === 0 && <span className="tag start">Start here</span>}
+                      {v.title} ↗{id === t.start?.watch && <span className="tag start">Start here</span>}
                     </div>
                     <div className="by">
                       {v.by}
@@ -128,8 +129,8 @@ export default async function TopicPage({ params }: Props) {
         )}
       </section>
 
-      <Resources title="Read" ids={t.read} note="Alternatives: pick what suits you." start="Start here" />
-      <Resources title="Practice" ids={t.practice} start="Start here" />
+      <Resources title="Read" ids={t.read} note="Pick what suits you." start={t.start?.read} />
+      <Resources title="Practice" ids={t.practice} start={t.start?.practice} />
       {t.practiceNote && <p className="small muted" style={{ marginTop: 10 }}>{t.practiceNote}</p>}
       {t.books && t.books.length > 0 && <Resources title="Books and courses" ids={t.books} note="Optional deeper study." />}
 
