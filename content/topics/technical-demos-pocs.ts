@@ -16,10 +16,10 @@ const topic: Topic = {
   ],
   watch: ["winston-how-to-speak", "aced-mock-demo"],
   read: ["naase-poc-checklist", "gitlab-pov"],
-  practice: ["claude-quickstarts"],
+  practice: ["claude-quickstarts", "atlassian-premortem"],
   practiceNote: "Build a ten-minute demo for a fictional customer problem with any public API, then present it twice: once to an engineer and once to someone non-technical.",
   start: { watch: "winston-how-to-speak", read: "naase-poc-checklist" },
-  howToUse: "Winston covers presentation craft and the Aced mock shows a full customer demo with questions; the two articles cover scoping a proof of concept and are complementary (a one-page plan, then one vendor's full process). Preparing for demo failures is not covered in depth by any of these resources.",
+  howToUse: "Winston covers presentation craft and the Aced mock shows a full customer demo with questions; the two articles cover scoping a proof of concept and are complementary (a one-page plan, then one vendor's full process). The pre-mortem exercise surfaces what could make a demo or proof of concept fail; rehearsing a fallback path and recording a backup remain practice you do yourself.",
   interview: [
     { title: "Customer Scenarios: Demos & proofs of concept", href: "/questions/customer-scenarios?group=Demos+%26+proofs+of+concept", detail: "Demonstrating to skeptical engineers, designing a proof of concept and presenting to mixed audiences." },
     { title: "Customer Scenarios: Objections & business value", href: "/questions/customer-scenarios?group=Objections+%26+business+value", detail: "Unsupported requests, objections and competing stakeholders." },

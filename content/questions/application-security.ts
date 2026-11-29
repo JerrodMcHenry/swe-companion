@@ -4,7 +4,7 @@ const questions: Question[] = [
   {
     group: "Web vulnerabilities",
     question: "A feature fetches a URL the user supplies, for example a link preview or a webhook. What is SSRF, and how do you defend against it?",
-    answer: "Server-side request forgery is making the server send a request the attacker chooses. Because the request comes from inside your network, it can reach internal services, admin endpoints or the cloud metadata endpoint (169.254.169.254) that hands out credentials. If the destinations are known, use an allowlist: accept a host or an id, not a full URL, and build the request yourself with a fixed scheme, port and path. If any external URL must be allowed, allow only http and https, resolve the name, reject private, loopback and link-local addresses, then connect to the address you checked so a second DNS lookup cannot change it. Disable automatic redirects, and add network controls so the fetching service cannot reach internal ranges at all. On AWS, require IMDSv2 as defence in depth. Blocklists are easy to bypass, so prefer allowlists.",
+    answer: "Server-side request forgery is making the server send a request the attacker chooses. Because the request comes from inside your network, it can reach internal services, admin endpoints or the cloud metadata endpoint (169.254.169.254) that hands out credentials. If the destinations are known, use an allowlist: accept a host or an id, not a full URL, and build the request yourself with a fixed scheme, port and path. If any external URL must be allowed, allow only http and https, resolve the name, reject private, loopback and link-local addresses (in both IPv4 and IPv6 forms, including IPv4-mapped IPv6), then connect to the address you checked so a second DNS lookup cannot change it. Disable automatic redirects, and add network controls so the fetching service cannot reach internal ranges at all. On AWS, require IMDSv2 as defence in depth. Blocklists are easy to bypass, so prefer allowlists.",
     followUps: ["How does DNS rebinding defeat a check that only validates the hostname?"],
     source: { title: "OWASP — Server Side Request Forgery Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" },
   },
@@ -39,7 +39,8 @@ def download():
 BASE = Path("/srv/reports").resolve()
 path = (BASE / name).resolve()
 if not path.is_relative_to(BASE):
-    abort(404)`,
+    abort(404)
+return send_file(path)`,
     followUps: ["Why is stripping \"../\" from the input not a reliable fix?"],
     source: { title: "OWASP — Path Traversal Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html" },
   },
@@ -95,7 +96,7 @@ if not path.is_relative_to(BASE):
   {
     group: "Code review",
     question: "Review this password reset token code.",
-    answer: "The random module is not cryptographically secure: its output is predictable enough for an attacker to guess tokens, and six digits is only a million possibilities, which can be brute forced without rate limiting. Use the secrets module with enough entropy (secrets.token_urlsafe(32)), store only a hash of the token, set an expiry and delete it after use. Compare secrets with a constant-time function such as secrets.compare_digest, although with a hashed lookup the comparison is on the hash.",
+    answer: "The random module is not cryptographically secure: its output is predictable enough for an attacker to guess tokens, and six digits give only 900,000 possible values, which can be brute forced without rate limiting. The check also never expires or deletes the token. Use the secrets module with enough entropy (secrets.token_urlsafe(32)), store only a hash of the token, set an expiry and delete it after use; to check, hash the submitted token and look it up, rejecting expired ones. Compare secrets with a constant-time function such as secrets.compare_digest, although with a hashed lookup the comparison is on the hash.",
     code: `import random
 
 def create_reset_token(user):
@@ -149,7 +150,11 @@ def update_me():
 # Safer: an explicit input model
 class ProfileUpdate(BaseModel):
     display_name: str | None = None
-    bio: str | None = None`,
+    bio: str | None = None
+
+changes = ProfileUpdate.model_validate(request.json)  # unknown fields such as role are ignored
+for key, value in changes.model_dump(exclude_unset=True).items():
+    setattr(user, key, value)`,
     followUps: ["Why is returning user.to_dict() also a risk?"],
     source: { title: "OWASP API Security Top 10 2023 — API3: Broken Object Property Level Authorization", url: "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/" },
   },

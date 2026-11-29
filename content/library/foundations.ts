@@ -219,6 +219,14 @@ const resources: Record<string, LearningResource> = {
     kind: "Article", title: "The Testing Trophy and Testing Classifications", by: "Kent C. Dodds", url: "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications",
     access: "Free", note: "Static, unit, integration and end-to-end tests compared, and the case for weighting integration tests.",
   },
+  "mit-6031-testing": {
+    kind: "Article", title: "Reading 3: Testing (6.031 Software Construction, Spring 2022)", by: "Rob Miller and Max Goldman, MIT", url: "https://web.mit.edu/6.031/www/sp22/classes/03-testing/",
+    level: "Entry", access: "Free", note: "Choosing test cases systematically: partitioning inputs, including boundaries, combining partitions, black-box versus glass-box tests and coverage. Examples in TypeScript with short exercises.",
+  },
+  "istqb-ctfl-syllabus": {
+    kind: "Docs", title: "Certified Tester Foundation Level syllabus v4.0.1 (PDF)", by: "ISTQB", url: "https://www.istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+    level: "Entry", access: "Free", note: "A certification syllabus, used here only as a reference: section 4.2 defines equivalence partitioning, boundary values, decision tables and state transitions; 5.2 covers risk-based testing.",
+  },
   "gilded-rose-kata": {
     kind: "Exercise", title: "Gilded Rose Refactoring Kata", by: "Emily Bache", url: "https://github.com/emilybache/GildedRose-Refactoring-Kata",
     access: "Free", note: "Messy legacy code in dozens of languages: write characterization tests that pin its behaviour, then refactor safely.",

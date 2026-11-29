@@ -51,7 +51,7 @@ export const questionSets: QuestionSet[] = [
     description: "How to approach a coding problem, complexity analysis, and the core patterns behind most coding questions.",
     questions: dsa,
     resources: [
-      { title: "Coding interview techniques", url: `${TIH}/coding-interview-techniques/`, note: "Tech Interview Handbook: how to clarify, communicate and test during a coding interview. Free." },
+      { title: "Coding interview techniques", url: `${TIH}/coding-interview-techniques/`, note: "Tech Interview Handbook: structured ways to find an approach when stuck, then optimize time and space complexity. Free." },
       { title: "Algorithms study cheatsheets", url: `${TIH}/algorithms/study-cheatsheet/`, note: "Tech Interview Handbook: per-topic techniques, corner cases and recommended problems. Free." },
       { title: "NeetCode roadmap", url: "https://neetcode.io/roadmap", note: "Problems grouped by pattern, each with a free video explanation. A free account saves progress; the Pro course is paid." },
     ],

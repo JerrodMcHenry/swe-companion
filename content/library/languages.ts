@@ -41,6 +41,10 @@ const resources: Record<string, LearningResource> = {
     kind: "Docs", title: "Type hints cheat sheet", by: "mypy documentation", url: "https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html",
     access: "Free", note: "One page of type hint syntax for variables, functions, classes and common patterns.",
   },
+  "python-time-complexity": {
+    kind: "Docs", title: "Time complexity of operations on built-in types", by: "Python documentation", url: "https://docs.python.org/3/builtins/time-complexity.html",
+    access: "Free", note: "Tables of average and worst-case costs for list, tuple, dict, set and str operations in CPython, including amortized append.",
+  },
   "exercism-python": {
     kind: "Exercise", title: "Exercism Python track", by: "Exercism", url: "https://exercism.org/tracks/python",
     access: "Free with account", note: "146 exercises grouped into 17 concepts, with automated feedback and optional volunteer mentoring.",
@@ -115,7 +119,22 @@ const resources: Record<string, LearningResource> = {
   "fcc-java-17": {
     kind: "Video", title: "Java Programming for Beginners – Full Course", by: "freeCodeCamp (Farhan Hasin Chowdhury)", url: "https://www.youtube.com/watch?v=A74TOX803D0",
     duration: "4:10:59", level: "Entry", access: "Free",
-    note: "Chaptered Java 17 course: types, strings, control flow, arrays, ArrayList, HashMap and object-oriented programming.",
+    note: "Chaptered Java 17 course: types, strings, control flow, arrays, ArrayList, HashMap and object-oriented programming. One slip: int to double is a widening conversion, not narrowing.",
+  },
+  "cwj-java-generics": {
+    kind: "Video", title: "Generics In Java - Full Simple Tutorial", by: "Coding with John", url: "https://www.youtube.com/watch?v=K1iu1kXkVoA",
+    duration: "17:34", level: "Entry", access: "Free",
+    note: "Generic classes and methods with short code examples, for learners who finished a basics course. The description promotes the author's paid course.",
+  },
+  "cwj-java-lambdas": {
+    kind: "Video", title: "Lambda Expressions in Java - Full Simple Tutorial", by: "Coding with John", url: "https://www.youtube.com/watch?v=tj5sLSFjVj4",
+    duration: "13:05", level: "Entry", access: "Free",
+    note: "Lambda syntax and functional interfaces, the prerequisite for the Streams API. From 2022; lambdas have not changed since Java 8.",
+  },
+  "cwj-java-checked-unchecked": {
+    kind: "Video", title: "Checked vs. Unchecked Exceptions in Java Tutorial", by: "Coding with John", url: "https://www.youtube.com/watch?v=bCPClyGsVhc",
+    duration: "10:14", level: "Entry", access: "Free",
+    note: "What makes an exception checked or unchecked, and what each means for the code that calls a method.",
   },
   "java-21-pattern-matching": {
     kind: "Video", title: "Java 21 Pattern Matching Tutorial (#RoadTo21)", by: "Java (Oracle's official Java channel)", url: "https://www.youtube.com/watch?v=QrwFrm1R8OY",
@@ -153,6 +172,10 @@ const resources: Record<string, LearningResource> = {
   "csharp-async": {
     kind: "Docs", title: "Asynchronous programming with async and await", by: "Microsoft Learn", url: "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
     access: "Free", note: "The official async guide: Task, await, running work concurrently with WhenAll, and common mistakes.",
+  },
+  "csharp-using-statement": {
+    kind: "Docs", title: "using statement: ensure the correct use of disposable objects", by: "Microsoft Learn", url: "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using",
+    access: "Free", note: "How using and using declarations call Dispose on IDisposable objects, including await using for asynchronous disposal.",
   },
   "dotnet-cli": {
     kind: "Docs", title: ".NET CLI overview", by: "Microsoft Learn", url: "https://learn.microsoft.com/en-us/dotnet/core/tools/",
@@ -214,6 +237,10 @@ const resources: Record<string, LearningResource> = {
     kind: "Docs", title: "C++ Core Guidelines", by: "Bjarne Stroustrup and Herb Sutter, editors (isocpp)", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines",
     access: "Free", note: "Rules for safe modern C++. The resource management (R) and expressions (ES) sections matter most for interviews.",
   },
+  "cppreference-iterator-invalidation": {
+    kind: "Docs", title: "Containers library: Iterator invalidation", by: "cppreference.com", url: "https://en.cppreference.com/w/cpp/container#Iterator_invalidation",
+    access: "Free", note: "One table of which insertions and erasures invalidate iterators and references for each standard container.",
+  },
   "exercism-cpp": {
     kind: "Exercise", title: "Exercism C++ track", by: "Exercism", url: "https://exercism.org/tracks/cpp",
     access: "Free with account", note: "101 exercises grouped into 19 concepts, with automated tests and optional mentoring.",
@@ -221,6 +248,16 @@ const resources: Record<string, LearningResource> = {
   "tour-of-cpp-3e": {
     kind: "Book", title: "A Tour of C++, 3rd edition", by: "Bjarne Stroustrup (Addison-Wesley, 2022)", url: "https://www.stroustrup.com/tour3.html",
     level: "Intermediate", access: "Paid", note: "A short overview of C++20 and its standard library by the language's creator, for people who already program.",
+  },
+  "devinterview-java": {
+    kind: "Repo", title: "Java Interview Questions", by: "DevInterview (GitHub)", url: "https://github.com/Devinterview-io/java-interview-questions",
+    level: "Intermediate", access: "Partly free",
+    note: "Interview-style Java questions for self-testing; about 15 answers are free in the README, the rest are on devinterview.io and mostly premium.",
+  },
+  "devinterview-csharp": {
+    kind: "Repo", title: "C# Interview Questions", by: "DevInterview (GitHub)", url: "https://github.com/Devinterview-io/c-sharp-interview-questions",
+    level: "Intermediate", access: "Partly free",
+    note: "Interview-style C# questions for self-testing; about 15 answers are free in the README, the rest are on devinterview.io and mostly premium.",
   },
 };
 

@@ -14,10 +14,11 @@ const topic: Topic = {
     "Guardrails and human approval before risky or irreversible actions",
     "Cost, latency and failure modes of multi-step and multi-agent systems",
   ],
-  watch: ["zhang-effective-agents-talk", "anthropic-more-effective-agents", "anthropic-mcp-video"],
+  watch: ["anthropic-more-effective-agents", "anthropic-mcp-video"],
   read: ["anthropic-writing-tools", "huyen-agents", "mcp-architecture"],
   practice: ["claude-cookbook-agent-patterns", "hf-agents-course-unit1"],
   books: ["huyen-ai-engineering"],
+  start: { watch: "anthropic-more-effective-agents" },
   howToUse: "Read Anthropic's \"Building effective agents\", listed with the Agents interview questions, first: it covers workflows versus agents and the patterns, which the cookbook implements. Tool design is in Anthropic's tools article, planning and failure modes in Chip Huyen's post, and MCP in the video and architecture page. Huyen's post covers the risk of write actions; guardrails and approval are covered in more depth in the AI security topic.",
   interview: [
     { title: "AI Engineering: Agents and tool calling", href: "/questions/ai-engineering?group=Agents+%26+tool+calling", detail: "Tool calling, workflows versus agents, reliability, human approval and memory." },

@@ -8,6 +8,11 @@ const resources: Record<string, LearningResource> = {
     duration: "1:19:13", level: "Entry", access: "Free",
     note: "A clear first SQL lecture with a real dataset: SELECT, filtering, sorting and aggregates. Lecture 1 continues with keys and joins.",
   },
+  "cs50-sql-designing": {
+    kind: "Video", title: "CS50 SQL, Lecture 2: Designing", by: "CS50, Harvard", url: "https://www.youtube.com/watch?v=QzRW6bfv3Fo",
+    duration: "1:21:24", level: "Entry", access: "Free",
+    note: "Designing a schema: normalization, CREATE TABLE, data types, primary and foreign key constraints, and altering tables. Uses SQLite.",
+  },
   "cs50-sql-optimizing": {
     kind: "Video", title: "CS50 SQL, Lecture 5: Optimizing", by: "CS50, Harvard", url: "https://www.youtube.com/watch?v=qa5-mKVSQHQ",
     duration: "1:28:52", level: "Entry", access: "Free",

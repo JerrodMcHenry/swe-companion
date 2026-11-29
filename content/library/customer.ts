@@ -45,6 +45,10 @@ const resources: Record<string, LearningResource> = {
     kind: "Article", title: "Prudent Steps for your Proof of Concept", by: "Tony Matos, NAASE", url: "https://sales-engineering.org/aspiring-se-tip-2-prudent-steps-for-your-proof-of-concept/",
     access: "Free", note: "A one-page proof of concept plan (current state, objectives, success criteria, scope, owners, closure) with a worked example of measurable criteria.",
   },
+  "atlassian-premortem": {
+    kind: "Exercise", title: "Pre-mortem", by: "Atlassian Team Playbook", url: "https://www.atlassian.com/team-playbook/plays/pre-mortem",
+    access: "Free", note: "A one-hour team exercise: imagine the project has failed, list the reasons, then turn the biggest risks into actions with owners. Run it before a proof of concept or rollout.",
+  },
   "gitlab-pov": {
     kind: "Docs", title: "Proof of Value (POV)", by: "GitLab Handbook, Solutions Architects", url: "https://handbook.gitlab.com/handbook/solutions-architects/playbooks/pov/",
     access: "Free", note: "How one vendor runs customer evaluations: named participants, scope, measurable success criteria, owner, decision date and readout. Sections 1 and 2 are the general part.",
@@ -103,6 +107,10 @@ const resources: Record<string, LearningResource> = {
   "tatham-bug-reports": {
     kind: "Article", title: "How to Report Bugs Effectively", by: "Simon Tatham", url: "https://www.chiark.greenend.org.uk/~sgtatham/bugs.html",
     access: "Free", note: "Why exact symptoms, error messages and reproduction steps matter. Read it from the other side to learn what to ask a customer when troubleshooting.",
+  },
+  "gitlab-support-get-help": {
+    kind: "Docs", title: "How to Get Help", by: "GitLab Handbook, Support", url: "https://handbook.gitlab.com/handbook/support/workflows/how-to-get-help/",
+    access: "Free", note: "How one support team escalates a stuck customer problem: a question with a summary, links, exact errors and a clear ask, then routes to peers, developers and managers.",
   },
 
   // ----- Solution architecture -----

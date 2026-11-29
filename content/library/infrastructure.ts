@@ -48,9 +48,25 @@ const resources: Record<string, LearningResource> = {
     kind: "Docs", title: "Using RBAC Authorization", by: "Kubernetes Docs", url: "https://kubernetes.io/docs/reference/access-authn-authz/rbac/",
     level: "Advanced", access: "Free", note: "Roles, ClusterRoles and their bindings, default roles and how to grant service accounts only what they need.",
   },
+  "k8s-services-networking": {
+    kind: "Docs", title: "Services, Load Balancing, and Networking", by: "Kubernetes Docs", url: "https://kubernetes.io/docs/concepts/services-networking/",
+    level: "Intermediate", access: "Free", note: "The networking model on one page (a cluster-wide IP per Pod, CNI plugins, Services, DNS and NetworkPolicies), linking to each concept.",
+  },
+  "k8s-autoscaling": {
+    kind: "Docs", title: "Autoscaling Workloads", by: "Kubernetes Docs", url: "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
+    level: "Intermediate", access: "Free", note: "Horizontal and vertical Pod autoscaling and event-driven scaling, with a link to node autoscaling (Cluster Autoscaler and Karpenter) for adding machines.",
+  },
+  "k8s-multi-tenancy": {
+    kind: "Docs", title: "Multi-tenancy", by: "Kubernetes Docs", url: "https://kubernetes.io/docs/concepts/security/multi-tenancy/",
+    level: "Advanced", access: "Free", note: "Sharing a cluster between teams or customers: namespaces, RBAC, quotas, network policies, sandboxed runtimes, noisy neighbours and when to use separate clusters or virtual control planes.",
+  },
   "learnkube-troubleshooting-deployments": {
     kind: "Article", title: "A visual guide on troubleshooting Kubernetes deployments", by: "Daniele Polencic, LearnKube", url: "https://learnkube.com/troubleshooting-deployments",
     level: "Intermediate", access: "Free", note: "A flowchart and walkthrough for Pods stuck in Pending, ImagePullBackOff or CrashLoopBackOff, then Services and Ingress that do not route.",
+  },
+  "k8s-debug-running-pods": {
+    kind: "Exercise", title: "Debug Running Pods", by: "Kubernetes Docs", url: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+    level: "Intermediate", access: "Free", note: "Step-by-step tasks to try on a local cluster: events, logs, exec, and kubectl debug with ephemeral containers or a copy of the Pod.",
   },
   "kubernetes-the-hard-way": {
     kind: "Exercise", title: "Kubernetes The Hard Way", by: "Kelsey Hightower", url: "https://github.com/kelseyhightower/kubernetes-the-hard-way",

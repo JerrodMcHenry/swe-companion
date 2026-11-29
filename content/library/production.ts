@@ -107,10 +107,15 @@ const resources: Record<string, LearningResource> = {
   },
 
   // ----- Cloud fundamentals -----
+  "bebetterdev-cloud-concepts": {
+    kind: "Video", title: "Cloud Computing Explained: The Most Important Concepts To Know", by: "Be A Better Dev", url: "https://www.youtube.com/watch?v=ZaA0kNm18pE",
+    duration: "45:31", level: "Entry", access: "Free",
+    note: "Mostly provider-neutral, chaptered tour of scaling, load balancing, autoscaling, serverless, containers, storage, availability, durability, infrastructure as code and cloud networks.",
+  },
   "fcc-aws-cloud-practitioner": {
     kind: "Video", title: "AWS Certified Cloud Practitioner Course 2026 (CLF-C02)", by: "Andrew Brown, freeCodeCamp.org", url: "https://www.youtube.com/watch?v=7HKot-brXFE",
     duration: "13:46:27", level: "Entry", access: "Free",
-    note: "An exam course; use only the chapters you need: Cloud Concepts, Global Infrastructure, Shared Responsibility, Compute, Storage, Databases, Networking and Identity.",
+    note: "Optional deeper study, not required: an exam course. Use only the chapters you need: Cloud Concepts, Global Infrastructure, Shared Responsibility, Compute, Storage, Databases, Networking and Identity.",
   },
   "ms-learn-cloud-concepts": {
     kind: "Course", title: "Introduction to Cloud Infrastructure: Describe cloud concepts", by: "Microsoft Learn", url: "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",

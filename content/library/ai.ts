@@ -65,7 +65,7 @@ const resources: Record<string, LearningResource> = {
   "anthropic-api-fundamentals": {
     kind: "Course", title: "Anthropic API fundamentals", by: "Anthropic courses", url: "https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals",
     access: "Partly free", level: "Entry",
-    note: "Six notebooks on messages, models, parameters (temperature, max_tokens, stop sequences) and streaming. Notebooks are free; running them needs a paid API key. Examples use older Claude 3 model names.",
+    note: "Six notebooks on messages, models, parameters (temperature, max_tokens, stop sequences) and streaming. Free to read; running them needs a paid API key. The notebooks call claude-3-haiku-20240307, retired in April 2026: change it to a current model id first.",
   },
 
   // ----- Prompting and structured outputs -----
@@ -94,20 +94,15 @@ const resources: Record<string, LearningResource> = {
   "anthropic-prompt-eng-tutorial": {
     kind: "Exercise", title: "Prompt Engineering Interactive Tutorial", by: "Anthropic", url: "https://github.com/anthropics/prompt-eng-interactive-tutorial",
     access: "Partly free", level: "Entry",
-    note: "Nine chapters with exercises: clear instructions, roles, examples, output formatting and avoiding hallucinations. Free to read; exercises need a paid API key. Uses older Claude 3 models.",
+    note: "Nine chapters with exercises: clear instructions, roles, examples, output formatting and avoiding hallucinations. Free to read; exercises need a paid API key. Set MODEL_NAME to a current model: the default, Claude 3 Haiku, is retired.",
   },
   "anthropic-tool-use-course": {
     kind: "Course", title: "Tool use course", by: "Anthropic courses", url: "https://github.com/anthropics/courses/tree/master/tool_use",
     access: "Partly free", level: "Intermediate",
-    note: "Six notebooks: a first tool, structured outputs through tools, the complete workflow, tool_choice and a multi-tool chatbot. Running them needs a paid API key.",
+    note: "Six notebooks: a first tool, structured outputs through tools, the complete workflow, tool_choice and a multi-tool chatbot. Needs a paid API key and a current model id (the notebooks use a retired one).",
   },
 
   // ----- Agents -----
-  "zhang-effective-agents-talk": {
-    kind: "Video", title: "How We Build Effective Agents (AI Engineer Summit 2025)", by: "Barry Zhang, Anthropic", url: "https://www.youtube.com/watch?v=D7_ipDqhtwk",
-    duration: "15:09", level: "Entry", access: "Free",
-    note: "Short conference talk by an Anthropic Applied AI engineer on how Anthropic builds agents; a companion to its \"Building effective agents\" article.",
-  },
   "anthropic-more-effective-agents": {
     kind: "Video", title: "Building more effective AI agents", by: "Anthropic", url: "https://www.youtube.com/watch?v=uhJJgc-0iTQ",
     duration: "18:58", level: "Intermediate", access: "Free",
@@ -166,7 +161,7 @@ const resources: Record<string, LearningResource> = {
   "anthropic-prompt-evaluations-course": {
     kind: "Course", title: "Prompt evaluations course", by: "Anthropic courses", url: "https://github.com/anthropics/courses/tree/master/prompt_evaluations",
     access: "Partly free", level: "Intermediate",
-    note: "Nine lessons building code-graded and model-graded evals, including regression suites with the open-source promptfoo tool. Running them needs a paid API key.",
+    note: "Nine lessons building code-graded and model-graded evals, including regression suites with the open-source promptfoo tool. Needs a paid API key and a current model id (the notebooks use a retired one).",
   },
 
   // ----- AI security -----
@@ -248,6 +243,15 @@ const resources: Record<string, LearningResource> = {
     kind: "Video", title: "AI System Design Mock Interview: Design Claude Code", by: "Aced (formerly Exponent)", url: "https://www.youtube.com/watch?v=20pf1nnpXnM",
     duration: "1:04:19", level: "Advanced", access: "Free",
     note: "Representative mock interview designing an AI coding agent: searching code, calling tools and asking approval before risky commands. Promotes a paid course; not an official employer format.",
+  },
+  "eugeneyan-llm-building-blocks-talk": {
+    kind: "Video", title: "Building Blocks for LLM Systems & Products", by: "Eugene Yan, AI Engineer Summit 2023", url: "https://www.youtube.com/watch?v=LzeC1AQ-U5o",
+    duration: "17:23", level: "Intermediate", access: "Free",
+    note: "The talk version of his patterns article, covering four of its patterns: evals, retrieval-augmented generation, guardrails and collecting user feedback. Caching and defensive UX are only in the article.",
+  },
+  "anthropic-multi-agent-research": {
+    kind: "Article", title: "How we built our multi-agent research system", by: "Anthropic Engineering (2025)", url: "https://www.anthropic.com/engineering/multi-agent-research-system",
+    access: "Free", note: "A real production design: orchestrator and subagent architecture, prompting, evaluating agents (including LLM judges) and production reliability such as resuming from checkpoints and gradual deploys.",
   },
   "claude-cookbook-customer-service-agent": {
     kind: "Repo", title: "Customer service agent notebook", by: "Claude Cookbooks, Anthropic", url: "https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/customer_service_agent.ipynb",

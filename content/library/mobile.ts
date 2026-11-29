@@ -169,12 +169,17 @@ const resources: Record<string, LearningResource> = {
   "android-offline-first": {
     kind: "Docs", title: "Build an offline-first app", by: "Android Developers", url: "https://developer.android.com/topic/architecture/data-layer/offline-first",
     level: "Intermediate", access: "Free",
-    note: "The clearest offline-first guide on any platform: local source of truth, queued writes, sync with WorkManager, exponential backoff and last-write-wins conflicts.",
+    note: "The clearest offline-first guide on any platform: local source of truth, queued writes, sync with WorkManager, backoff and conflicts. The patterns transfer; WorkManager is Android-only.",
   },
   "apple-codable": {
     kind: "Docs", title: "Encoding and Decoding Custom Types", by: "Apple Developer Documentation", url: "https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types",
     level: "Entry", access: "Free",
     note: "Codable and CodingKeys for turning JSON into Swift types, including renamed and nested keys.",
+  },
+  "apple-background-strategies": {
+    kind: "Docs", title: "Choosing Background Strategies for Your App", by: "Apple Developer Documentation", url: "https://developer.apple.com/documentation/backgroundtasks/choosing-background-strategies-for-your-app",
+    level: "Intermediate", access: "Free",
+    note: "How iOS grants background time: finishing work after the app leaves the foreground, background URL sessions, system-scheduled refresh and processing tasks, and push-triggered updates. The system decides when they run.",
   },
   "android-data-storage": {
     kind: "Docs", title: "Data and file storage overview", by: "Android Developers", url: "https://developer.android.com/training/data-storage",
@@ -196,7 +201,7 @@ const resources: Record<string, LearningResource> = {
   "android-testing-strategies": {
     kind: "Video", title: "Android Testing Strategies", by: "Android Developers", url: "https://www.youtube.com/watch?v=qeFWCYc7u3E",
     duration: "8:24", level: "Entry", access: "Free",
-    note: "Test scope versus size, local versus device tests, Robolectric and Gradle Managed Devices, in eight minutes.",
+    note: "Test scope versus size, the testing pyramid, fast JVM tests versus emulator tests, and writing a team testing strategy, in eight minutes. Tools are covered in part 2.",
   },
   "android-compose-testing": {
     kind: "Docs", title: "Test your Compose layout", by: "Android Developers", url: "https://developer.android.com/develop/ui/compose/testing",
@@ -285,7 +290,7 @@ const resources: Record<string, LearningResource> = {
   "droidcon-masvs-holguera": {
     kind: "Video", title: "Securing Mobile Apps with OWASP MASVS & MSTG", by: "Carlos Holguera (OWASP MAS project lead), droidcon", url: "https://www.youtube.com/watch?v=NxRdG0XXPAQ",
     duration: "20:59", level: "Intermediate", access: "Free",
-    note: "An OWASP MAS project lead introduces mobile threats and how the verification standard and testing guide are used. It uses the guide's former name (MSTG); check categories against the current MASVS.",
+    note: "An OWASP MAS project lead on the mobile attack surface and how the standard and testing guide are used. It shows MASVS v1 requirements and the old name MSTG; v2 uses controls.",
   },
   "owasp-masvs": {
     kind: "Docs", title: "OWASP Mobile Application Security Verification Standard (MASVS)", by: "OWASP", url: "https://mas.owasp.org/MASVS/",
@@ -306,6 +311,26 @@ const resources: Record<string, LearningResource> = {
     kind: "Docs", title: "App startup time", by: "Android Developers", url: "https://developer.android.com/topic/performance/issues/launch-time",
     level: "Advanced", access: "Free",
     note: "Cold, warm and hot starts, time to initial and full display, and how to find and fix slow startup.",
+  },
+  "android-reduce-app-size": {
+    kind: "Docs", title: "Reduce your app size", by: "Android Developers", url: "https://developer.android.com/topic/performance/reduce-apk-size",
+    level: "Intermediate", access: "Free",
+    note: "Publishing with Android App Bundles, shrinking code and resources with R8, removing unused resources and using smaller image formats such as WebP.",
+  },
+  "apple-reducing-app-size": {
+    kind: "Docs", title: "Reducing your app's size", by: "Apple Developer Documentation", url: "https://developer.apple.com/documentation/xcode/reducing-your-app-s-size",
+    level: "Intermediate", access: "Free",
+    note: "Why size matters (cellular download limits, device storage) and how to measure real download and install sizes with an app size report or App Store Connect before optimising.",
+  },
+  "android-doze-standby": {
+    kind: "Docs", title: "Optimize for Doze and App Standby", by: "Android Developers", url: "https://developer.android.com/training/monitoring-device-state/doze-standby",
+    level: "Intermediate", access: "Free",
+    note: "How Android defers network access, jobs and alarms on idle devices and unused apps to save battery, and how to schedule work and test the app under these modes.",
+  },
+  "apple-battery-use": {
+    kind: "Docs", title: "Analyzing your app's battery use", by: "Apple Developer Documentation", url: "https://developer.apple.com/documentation/xcode/analyzing-your-app-s-battery-use",
+    level: "Intermediate", access: "Free",
+    note: "Finding what drains battery with the Xcode Organizer's battery usage report, MetricKit data from users' devices and Instruments.",
   },
   "owasp-mastg": {
     kind: "Docs", title: "OWASP Mobile Application Security Testing Guide (MASTG)", by: "OWASP", url: "https://mas.owasp.org/MASTG/",

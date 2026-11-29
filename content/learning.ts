@@ -214,7 +214,7 @@ export const careers: Career[] = [
   },
   {
     slug: "full-stack-engineer", group: "Software engineering", title: "Full-Stack Engineer", role: "full-stack-engineer",
-    description: "A product feature end to end, from database to interface.",
+    description: "A product feature end to end, from database to interface. Adds frontend, integration and deployment depth to general software engineering.",
     entry: { steps: [
       step("javascript", "Most full-stack roles use JavaScript or TypeScript on both sides."),
       step("typescript", "Shared types between frontend and backend prevent whole classes of bugs."),
@@ -271,7 +271,7 @@ export const careers: Career[] = [
   },
   {
     slug: "machine-learning-engineer", group: "Data and AI", title: "Machine Learning Engineer", role: "machine-learning-engineer", also: "ML Engineer, Software Engineer (Machine Learning)",
-    description: "Training, evaluating and serving ML models in production.",
+    description: "Training, evaluating and serving ML models in production. Distinct from AI Engineer, which builds applications on existing large language models.",
     entry: { steps: [
       step("python", "The language of almost all ML work."),
       step("numpy-pandas", "Handling data and numbers efficiently in Python."),
@@ -297,7 +297,7 @@ export const careers: Career[] = [
   },
   {
     slug: "ai-engineer", group: "Data and AI", title: "AI Engineer", role: "ai-engineer", also: "Applied AI Engineer, LLM Engineer",
-    description: "Applications built on large language models: RAG, agents and evaluation.",
+    description: "Applications built on large language models: RAG, agents and evaluation. Applied engineering on existing models, not training models or ML research.",
     entry: { steps: [
       step("python", "The main language of AI tooling and model APIs."),
       step("git-version-control", "Version control for prompts, code and evaluation sets."),
@@ -355,7 +355,7 @@ export const careers: Career[] = [
   },
   {
     slug: "solutions-engineer", group: "Customer-facing engineering", title: "Solutions Engineer", role: "solutions-engineer", also: "Solutions Architect, Sales Engineer, Solutions Consultant, Customer Engineer",
-    description: "Technical discovery, demonstrations and integration design.",
+    description: "Technical discovery, demonstrations and integration design for customers. Forward Deployed Engineers usually build and ship more code themselves.",
     entry: { steps: [
       choose("One scripting language", ["python", "javascript"], "Enough to build demos, scripts and sample integrations. Pick one."),
       step("networking", "Customers ask how traffic flows, what is exposed and why it is slow."),
@@ -466,7 +466,7 @@ export const careers: Career[] = [
   {
     slug: "mobile-engineer", role: "mobile-engineer", group: "Specialized engineering", title: "Mobile Engineer",
     also: "iOS Engineer, Android Engineer, Mobile Developer, iOS Developer, Android Developer, React Native Developer, Flutter Developer",
-    description: "Apps for iOS, Android or both. Pick one ecosystem to start; native Kotlin and Swift match most postings reviewed.",
+    description: "Apps for iOS, Android or both. Pick one ecosystem to start; native Kotlin and Swift match most postings reviewed. Entry is often through internships or general new-grad software roles.",
     entry: { steps: [
       step("programming-fundamentals", "New to programming? Start here. Skip it if you already write code."),
       choose("One mobile ecosystem", ["android-kotlin", "ios-swift", "react-native", "flutter"], "Pick one. Kotlin (Android) and Swift (iOS) appear most in postings; React Native suits JavaScript developers (learn JavaScript, TypeScript and React first); Flutter uses Dart."),
@@ -492,7 +492,7 @@ export const careers: Career[] = [
   {
     slug: "embedded-firmware-engineer", role: "embedded-firmware-engineer", group: "Specialized engineering", title: "Embedded & Firmware Engineer",
     also: "Embedded Software Engineer, Firmware Engineer, Embedded Systems Engineer",
-    description: "C and C++ on microcontrollers: hardware interfaces, memory, real-time systems and debugging. No electrical engineering degree assumed.",
+    description: "C and C++ on microcontrollers: hardware interfaces, memory, real-time systems and debugging. No electrical engineering degree assumed; some practice needs an inexpensive development board.",
     entry: { steps: [
       step("c-programming", "C is the core firmware language; most embedded interviews test it directly."),
       step("data-structures-algorithms", "Coding screens still apply, often with bit manipulation."),

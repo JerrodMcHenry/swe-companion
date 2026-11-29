@@ -290,6 +290,11 @@ const resources: Record<string, LearningResource> = {
   },
 
   // ----- Frontend system design -----
+  "meta-f8-new-facebook": {
+    kind: "Video", title: "F8 2019: Building the New Facebook.com with React, GraphQL and Relay", by: "Meta Developers", url: "https://www.youtube.com/watch?v=WxPtYJRjLL0",
+    duration: "40:46", level: "Advanced", access: "Free",
+    note: "Meta engineers on how the redesigned facebook.com uses React, GraphQL, Relay and Suspense to load a large app quickly. A 2019 architecture talk, not an interview walkthrough; Relay-specific.",
+  },
   "gfe-fsd-playbook": {
     kind: "Article", title: "Front End System Design Playbook", by: "GreatFrontEnd", url: "https://www.greatfrontend.com/front-end-system-design-playbook",
     level: "Advanced", access: "Partly free",
@@ -316,6 +321,11 @@ const resources: Record<string, LearningResource> = {
   },
 
   // ----- Full-stack applications -----
+  "fcc-mern-2025": {
+    kind: "Video", title: "MERN Stack Tutorial for Beginners with Deployment – 2025", by: "Burak Orkmez, freeCodeCamp.org", url: "https://www.youtube.com/watch?v=F9gB5b4jgOI",
+    duration: "3:34:55", level: "Entry", access: "Free",
+    note: "An Express REST API on MongoDB, a React frontend, CORS in development, environment variables, rate limiting and deployment. No login, tests or CI. Needs a MongoDB database and Upstash account; promotes a paid course.",
+  },
   "twelve-factor-config": {
     kind: "Article", title: "The Twelve-Factor App: III. Config", by: "Adam Wiggins (12factor.net)", url: "https://12factor.net/config",
     level: "Entry", access: "Free", note: "Why configuration and secrets belong in the environment, not in code. One page.",

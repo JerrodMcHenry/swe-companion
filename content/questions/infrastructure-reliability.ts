@@ -17,7 +17,7 @@ dmesg -T | tail        # OOM kills, disk errors`,
   {
     group: "Linux & troubleshooting",
     question: "What does load average measure? Is a load average of 8 high?",
-    answer: "Load average is the average number of processes that are running, waiting for a CPU, or in uninterruptible sleep (usually waiting for disk), over 1, 5 and 15 minutes. Whether 8 is high depends on the number of CPUs: on a 16-core machine it may be fine, on a 2-core machine processes are queuing. Because Linux counts processes waiting on I/O, high load with idle CPUs points to disk or storage problems. Compare the three numbers to see whether load is rising or falling.",
+    answer: "Load average is an exponentially weighted average of the number of tasks (threads) that are running, waiting for a CPU, or in uninterruptible sleep (usually waiting for disk, sometimes for NFS or a kernel lock), over roughly 1, 5 and 15 minutes. Whether 8 is high depends on the number of CPUs: on a 16-core machine it may be fine, on a 2-core machine processes are queuing. Because Linux counts tasks in uninterruptible sleep, high load with idle CPUs usually points to disk, storage or network file system waits; vmstat's b and wa columns confirm it. Compare the three numbers to see whether load is rising or falling.",
     code: `nproc        # number of CPUs to compare against
 uptime       # load averages: 1, 5 and 15 minutes`,
     source: { title: "uptime(1) — Linux manual page", url: "https://man7.org/linux/man-pages/man1/uptime.1.html" },
@@ -35,7 +35,7 @@ sudo lsof +L1          # deleted files still held open`,
   {
     group: "Linux & troubleshooting",
     question: "A process disappeared and the kernel log says \"Out of memory: Killed process\". What happened, and what do you do?",
-    answer: "The system ran out of memory it could reclaim, so the kernel's out-of-memory killer chose a process (usually the largest by its score) and killed it to keep the machine alive. Linux overcommits memory by default, so allocations succeed until pages are actually used. Find which process was killed and why memory grew: a leak, a traffic spike, too many workers, or a limit set too low. Fixes are reducing memory use, adding memory, limiting the service's memory (with a cgroup or container limit) so one service cannot starve the rest, and alerting on memory before it runs out.",
+    answer: "The system ran out of memory it could reclaim, so the kernel's out-of-memory killer chose the process with the highest OOM score (mostly how much memory it uses, adjusted by oom_score_adj) and killed it to keep the machine alive. A \"Memory cgroup out of memory\" message means a cgroup or container limit was hit, not the whole machine. Linux overcommits memory by default, so allocations succeed until pages are actually used. Find which process was killed and why memory grew: a leak, a traffic spike, too many workers, or a limit set too low. Fixes are reducing memory use, adding memory, limiting the service's memory (with a cgroup or container limit) so one service cannot starve the rest, and alerting on memory before it runs out.",
     code: `dmesg -T | grep -i -E "out of memory|killed process"
 journalctl -k --since "1 hour ago"`,
     followUps: ["How does this differ from a container being OOMKilled in Kubernetes?"],
@@ -55,7 +55,7 @@ sudo ss -tlnp | grep :8080     # is something else on the port?`,
   {
     group: "Containers & Kubernetes",
     question: "A pod is in CrashLoopBackOff. How do you debug it?",
-    answer: "CrashLoopBackOff means the container keeps exiting and the kubelet is restarting it with an increasing delay (capped at five minutes). Run kubectl describe pod to see the last state, exit code and events, then kubectl logs --previous to read the output of the crashed attempt. Exit code 137 with reason OOMKilled means it exceeded its memory limit; other common causes are a missing config value or Secret, a wrong command, a dependency it cannot reach at startup, or a liveness probe that kills it before it is ready. Fix the cause rather than raising the restart limits.",
+    answer: "CrashLoopBackOff means the container keeps exiting and the kubelet is restarting it with an increasing delay (capped at five minutes). Run kubectl describe pod to see the last state, exit code and events, then kubectl logs --previous to read the output of the crashed attempt. Exit code 137 with reason OOMKilled means it exceeded its memory limit; other common causes are a missing config value or Secret, a wrong command, a dependency it cannot reach at startup, or a liveness probe that kills it before it is ready. Fix the cause; deleting the pod or loosening the probe only hides it.",
     code: `kubectl describe pod <pod>          # Last State, Exit Code, Events
 kubectl logs <pod> --previous       # output of the crashed container
 kubectl get events --sort-by=.lastTimestamp`,
@@ -65,7 +65,7 @@ kubectl get events --sort-by=.lastTimestamp`,
   {
     group: "Containers & Kubernetes",
     question: "A pod stays in Pending. What could be wrong?",
-    answer: "Pending means the scheduler has not placed the pod on a node. kubectl describe pod shows the scheduler's reason in the events. Common causes: no node has enough unrequested CPU or memory for its requests, a nodeSelector or affinity rule matches no node, nodes have taints the pod does not tolerate, or a PersistentVolumeClaim it needs is not bound. Fix the request, the rule or the volume, or add capacity.",
+    answer: "Pending means the scheduler has not placed the pod on a node. kubectl describe pod shows the scheduler's reason in the events. Common causes: no node has enough unrequested CPU or memory for its requests, a nodeSelector or affinity rule matches no node, nodes have taints the pod does not tolerate, or a PersistentVolumeClaim it needs is not bound. Fix the request, the rule or the volume, or add capacity. If kubectl get pod -o wide already shows a node, scheduling succeeded and the wait is on that node, usually pulling the image or mounting a volume.",
     code: `kubectl describe pod <pod>      # look for FailedScheduling events
 kubectl describe nodes | grep -A5 "Allocated resources"`,
     source: { title: "Kubernetes Docs — Debug Pods", url: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/" },
@@ -80,14 +80,14 @@ kubectl describe nodes | grep -A5 "Allocated resources"`,
   {
     group: "Containers & Kubernetes",
     question: "What are CPU and memory requests and limits? What happens when a container exceeds them?",
-    answer: "Requests are what the scheduler reserves: a pod is placed only on a node with that much unrequested capacity. Limits are the maximum the container may use, enforced by the kernel through cgroups. Exceeding the CPU limit throttles the container, which shows up as latency rather than errors. Exceeding the memory limit can get the container killed (OOMKilled) when the kernel detects memory pressure. Setting requests too low overpacks nodes; setting memory limits too low causes restarts under load.",
+    answer: "Requests are what the scheduler reserves: a pod is placed only on a node with that much unrequested capacity. Limits are the maximum the container may use, enforced by the kernel through cgroups. Exceeding the CPU limit throttles the container, which shows up as latency rather than errors. Exceeding the memory limit gets a process in the container killed by the kernel (OOMKilled), though only once the kernel reclaims memory, so it may not happen immediately. Using memory above the request is allowed up to the limit, but when a node runs short of memory the kubelet evicts pods whose usage exceeds their requests first; requests and limits also set the QoS class (Guaranteed, Burstable or BestEffort). Setting requests too low overpacks nodes; setting memory limits too low causes restarts under load.",
     followUps: ["Why do some teams set CPU requests but no CPU limits?"],
     source: { title: "Kubernetes Docs — Resource Management for Pods and Containers", url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" },
   },
   {
     group: "Containers & Kubernetes",
     question: "How does a Service route traffic to pods, and how should traffic from outside the cluster get in?",
-    answer: "A Service gives a stable virtual IP and DNS name to the set of pods matched by its label selector, and only ready pods are included. ClusterIP is reachable inside the cluster, NodePort opens a port on every node, and LoadBalancer asks the cloud for an external load balancer. For HTTP routing by host and path, the Kubernetes project now recommends Gateway API (GatewayClass, Gateway and HTTPRoute). The Ingress API still works but is frozen, and the community Ingress NGINX controller was retired in March 2026, so new setups should use Gateway API or a maintained controller.",
+    answer: "A Service gives a stable virtual IP and DNS name to the set of pods matched by its label selector. The control plane tracks those pods' addresses in EndpointSlices, and kube-proxy on each node (or a CNI plugin that replaces it) programs rules that send traffic for the virtual IP to a ready pod; pods failing readiness are skipped. ClusterIP is reachable inside the cluster, NodePort opens a port on every node, and LoadBalancer asks the cloud for an external load balancer. For HTTP routing by host and path, the Kubernetes project now recommends Gateway API (GatewayClass, Gateway and HTTPRoute). The Ingress API still works but is frozen, and the community Ingress NGINX controller was retired in March 2026, so new setups should use Gateway API or a maintained controller.",
     followUps: ["A Service has no endpoints. What do you check?"],
     source: { title: "Kubernetes Docs — Ingress (note on Gateway API and the frozen Ingress API)", url: "https://kubernetes.io/docs/concepts/services-networking/ingress/" },
   },
@@ -122,7 +122,7 @@ spec:
   {
     group: "CI/CD & infrastructure as code",
     question: "Compare rolling, blue-green and canary deployments. When would you use each?",
-    answer: "A rolling deployment replaces instances a few at a time; it is the default in Kubernetes and needs no extra capacity, but old and new versions run side by side and rollback is another rollout. Blue-green runs the new version as a full separate environment and switches traffic at once; rollback is instant, but it doubles capacity during the release. A canary sends a small share of traffic to the new version, compares its error rate and latency with the old version, and continues only if they match; it limits the blast radius of a bad change and suits high-traffic services with good metrics. All three need backward-compatible database changes, because both versions run at the same time.",
+    answer: "A rolling deployment replaces instances a few at a time; it is the default in Kubernetes and needs little extra capacity (a surge of a few instances), but old and new versions run side by side and rollback is another rollout. Blue-green runs the new version as a full separate environment and switches traffic at once; rollback is instant, but it doubles capacity during the release. A canary sends a small share of traffic to the new version, compares its error rate and latency with the old version, and continues only if they match; it limits the blast radius of a bad change and suits high-traffic services with good metrics. All three need backward-compatible database changes, because both versions run at the same time.",
     followUps: ["How large should a canary be, and how long should it run?"],
     source: { title: "The Site Reliability Workbook — Canarying Releases", url: "https://sre.google/workbook/canarying-releases/" },
   },
@@ -149,10 +149,10 @@ spec:
   {
     group: "CI/CD & infrastructure as code",
     question: "Review this Terraform plan for a change that only renames a database. Would you approve it?",
-    answer: "No. The -/+ marker and \"must be replaced\" mean Terraform will destroy the existing database and create a new, empty one, because the identifier cannot be changed in place. Approving this would delete the data. Check which attribute forces replacement, decide whether the rename is needed at all, and if it is, plan a migration (or, if only the name in code changed, a moved block or state move so nothing is replaced). Protect stateful resources with lifecycle prevent_destroy and deletion protection, and always read a plan for destroys and replacements before applying.",
+    answer: "No. The -/+ marker and \"must be replaced\" mean Terraform will destroy the existing database and create a new, empty one, because the AWS provider cannot change a database instance's initial database name (db_name) in place. Approving this would delete the data. Check which attribute forces replacement, decide whether the rename is needed at all, and if it is, plan a migration. (If only the resource's name in the code changed, a moved block avoids any replacement.) Protect stateful resources with lifecycle prevent_destroy and deletion protection, and always read a plan for destroys and replacements before applying.",
     code: `  # aws_db_instance.orders must be replaced
 -/+ resource "aws_db_instance" "orders" {
-      ~ identifier = "orders-db" -> "orders-primary" # forces replacement
+      ~ db_name = "orders" -> "orders_main" # forces replacement
         # (40 unchanged attributes hidden)
     }
 
@@ -165,7 +165,7 @@ Plan: 1 to add, 0 to change, 1 to destroy.`,
   {
     group: "Reliability & incidents",
     question: "Define SLIs and SLOs for a checkout API.",
-    answer: "Pick indicators that reflect what users experience, measured as good events over valid events. Availability: the share of checkout requests that return a non-5xx response. Latency: the share of requests served under a threshold, such as 99% under 500 ms, measured at the load balancer rather than averaged. Then set targets over a window, for example 99.9% availability over 28 days, which allows an error budget of 0.1% of requests. Set the target from what users need and what the system achieves today, not 100%; alert on the rate the budget is being spent, and agree what happens when it runs out, such as pausing risky releases.",
+    answer: "Pick indicators that reflect what users experience, measured as good events over valid events. Availability: the share of checkout requests that return a non-5xx response. Latency: the share of requests served under a threshold, such as 99% under 500 ms, measured at the load balancer rather than averaged. Then set targets over a window, for example 99.9% availability over 28 days, which allows an error budget of 0.1% of requests: about 40 minutes of complete outage in 28 days if traffic were steady. Set the target from what users need and what the system achieves today, not 100%; alert on the rate the budget is being spent, and agree what happens when it runs out, such as pausing risky releases.",
     followUps: ["Why not set the SLO to 100%?", "How would you alert on an SLO without paging on every blip?"],
     source: { title: "The Site Reliability Workbook — Implementing SLOs", url: "https://sre.google/workbook/implementing-slos/" },
   },
@@ -201,7 +201,7 @@ Plan: 1 to add, 0 to change, 1 to destroy.`,
   {
     group: "Cloud & networking",
     question: "A service needs to read files from one storage bucket. How do you grant access with least privilege?",
-    answer: "Give the service its own identity (a role or service account), not a user's keys. Attach a policy that allows only the read actions it needs on that one bucket, not a wildcard action or resource, and add conditions where useful. Let the platform deliver temporary credentials to the workload instead of storing access keys. Then review: use access logs or tools such as IAM Access Analyzer to find unused permissions and remove them, and make sure nothing else grants broader access to the bucket.",
+    answer: "Give the service its own identity (a role or service account), not a user's keys. Attach a policy that allows only the read actions it needs on that one bucket (s3:GetObject on its objects; s3:ListBucket on the bucket itself only if it must list), not a wildcard action or resource, and add conditions where useful. Remember that an explicit deny in any applicable policy overrides an allow. Let the platform deliver temporary credentials to the workload instead of storing access keys. Then review: use access logs or tools such as IAM Access Analyzer to find unused permissions and remove them, and make sure nothing else grants broader access to the bucket.",
     code: `{
   "Effect": "Allow",
   "Action": ["s3:GetObject"],
@@ -219,7 +219,7 @@ Plan: 1 to add, 0 to change, 1 to destroy.`,
   {
     group: "Cloud & networking",
     question: "Service A cannot connect to service B. How do you work out where the problem is?",
-    answer: "Go layer by layer from A. Does B's name resolve (dig or nslookup), and to the address you expect? Is anything listening on B's port (ss -tlnp on B), and is B healthy? Can A reach the port at all: curl or nc from A distinguishes \"connection refused\" (reached the host, nothing listening) from a timeout (usually a firewall, security group, network ACL or network policy dropping packets). Check the rules on both sides: security groups are stateful, while network ACLs are stateless and need return traffic allowed too. In Kubernetes, also check the Service selector matches B's pods and that the Service has endpoints. Finally check TLS and authentication errors once the connection succeeds.",
+    answer: "Go layer by layer from A. Does B's name resolve (dig or nslookup), and to the address you expect? Is anything listening on B's port (ss -tlnp on B), and is B healthy? Can A reach the port at all: curl or nc from A distinguishes \"connection refused\" (usually reached the host with nothing listening, though a firewall that rejects also causes it) from a timeout (usually a firewall, security group, network ACL or network policy dropping packets). Check the rules on both sides: security groups are stateful, while network ACLs are stateless and need return traffic allowed too. In Kubernetes, also check the Service selector matches B's pods and that the Service has endpoints, and check NetworkPolicies: once any policy selects B's pods for ingress, only the traffic it allows gets in (enforced only if the network plugin supports policies). Finally check TLS and authentication errors once the connection succeeds.",
     code: `dig +short b.internal
 curl -v --max-time 5 http://b.internal:8080/health
 kubectl get endpointslices -l kubernetes.io/service-name=b`,

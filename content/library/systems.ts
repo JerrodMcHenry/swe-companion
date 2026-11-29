@@ -96,6 +96,18 @@ const resources: Record<string, LearningResource> = {
     kind: "Docs", title: "Nasdaq TotalView-ITCH 5.0 specification (PDF)", by: "Nasdaq", url: "https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf",
     level: "Advanced", access: "Free", note: "A real market data protocol: binary message formats for adding, executing, cancelling, deleting and replacing orders. Writing a parser that rebuilds the book is a strong project.",
   },
+  "fix-protocol-overview": {
+    kind: "Docs", title: "The FIX Protocol", by: "FIX Trading Community", url: "https://fixtrading.org/standards/fix-protocol/",
+    level: "Intermediate", access: "Free", note: "The standards body's introduction: tagged fields, components and messages for orders and executions, FIX Latest versus legacy 4.2 and 4.4, and the specification documents to download.",
+  },
+  "onixs-fixt-session": {
+    kind: "Docs", title: "FIXT 1.1: Session Protocol", by: "OnixS FIX Dictionary (reproduces the FIX specification)", url: "https://www.onixs.biz/fix-dictionary/fixt1.1/section_session_protocol.html",
+    level: "Advanced", access: "Free", note: "The session layer under order entry: logon, continuous sequence numbers, gap detection with resend requests, sequence resets and logout.",
+  },
+  "nautilus-backtest-execution-flow": {
+    kind: "Docs", title: "Backtest Execution Flow", by: "NautilusTrader documentation", url: "https://nautilustrader.io/docs/latest/concepts/backtesting/execution-flow/",
+    level: "Advanced", access: "Free", note: "How an open-source event-driven engine orders market data, simulated matching, strategy callbacks and latency within each timestamp. Read it for the design, not the framework's API.",
+  },
 };
 
 export default resources;

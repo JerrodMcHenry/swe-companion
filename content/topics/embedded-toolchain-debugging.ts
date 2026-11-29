@@ -22,7 +22,7 @@ const topic: Topic = {
   start: { read: "interrupt-zero-to-main" },
   howToUse: "The first three Interrupt articles cover the build, linker script and probe debugging in order, and the fourth compares printf, semihosting and SWO output; the Quantum Leaps lessons show startup, printf tracing and testing on a board. Renode lets you practise running and debugging firmware with GDB without a board, though a real probe and board teach things emulation cannot.",
   interview: [
-    { title: "Embedded: Debugging & bring-up", href: "/questions/embedded?group=Debugging+%26+bring-up", detail: "Reset to main, HardFaults, tracing, watchdogs and host testing." },
+    { title: "Embedded: Debugging & bring-up", href: "/questions/embedded?group=Debugging+%26+bring-up", detail: "Reset to main, HardFaults, tracing and watchdogs." },
     { title: "Testing & Debugging: Debugging", href: "/questions/testing-debugging?group=Debugging", detail: "General debugging method: reproduce, isolate, fix and verify." },
     { title: "Testing & Debugging: Testing", href: "/questions/testing-debugging?group=Testing", detail: "Unit and integration tests, fakes, stubs and mocks." },
   ],

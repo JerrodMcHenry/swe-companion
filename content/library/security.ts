@@ -55,6 +55,11 @@ const resources: Record<string, LearningResource> = {
     level: "Entry", access: "Free",
     note: "The four questions, data-flow diagrams and trust boundaries, STRIDE, prioritising threats, response options and reviewing the model.",
   },
+  "shostack-shortest-tm-course": {
+    kind: "Playlist", title: "World's Shortest Threat Modeling Course", by: "Adam Shostack", url: "https://www.youtube.com/playlist?list=PLCVhBqLDKoOOZqKt74QI4pbDUnXSQo0nf",
+    videos: 12, level: "Entry", access: "Free",
+    note: "One- to two-minute videos from the author of the four-question framework: why threat model, each question in turn, sketching the system and checking the result.",
+  },
   "threat-modeling-manifesto": {
     kind: "Article", title: "Threat Modeling Manifesto", by: "Threat Modeling Manifesto working group", url: "https://www.threatmodelingmanifesto.org/",
     level: "Entry", access: "Free",
@@ -73,7 +78,7 @@ const resources: Record<string, LearningResource> = {
   "shostack-threat-modeling": {
     kind: "Book", title: "Threat Modeling: Designing for Security", by: "Adam Shostack (Wiley, 2014)", url: "https://www.wiley.com/en-us/Threat+Modeling%3A+Designing+for+Security-p-9781118809990",
     level: "Advanced", access: "Paid",
-    note: "The standard book on threat modeling by the author of the four-question framework, for depth beyond feature-level design reviews.",
+    note: "The standard book on threat modeling by the author of the four-question framework, for depth beyond feature-level design reviews. A second edition is announced for February 2027.",
   },
 
   // ----- Secure code review -----
@@ -208,6 +213,16 @@ const resources: Record<string, LearningResource> = {
     level: "Advanced", access: "Free",
     note: "What the Base, Threat and Environmental metrics capture, and why a Base score measures severity rather than risk.",
   },
+  "first-epss-using": {
+    kind: "Docs", title: "Using EPSS", by: "FIRST EPSS SIG", url: "https://www.first.org/epss/using-epss",
+    level: "Intermediate", access: "Free",
+    note: "Reading EPSS, the daily probability that a CVE is exploited in the next 30 days (model v5 since June 2026), with thresholds, CVSS, CISA KEV, asset context and common misuses.",
+  },
+  "github-code-scanning-merge-protection": {
+    kind: "Docs", title: "Set code scanning merge protection", by: "GitHub Docs", url: "https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/manage-your-configuration/set-merge-protection",
+    level: "Intermediate", access: "Partly free",
+    note: "One concrete CI security gate: a ruleset that blocks pull requests with code scanning alerts above a chosen severity. Free on public repositories; private ones need paid GitHub Code Security.",
+  },
   "owasp-vulnerability-disclosure": {
     kind: "Docs", title: "Vulnerability Disclosure Cheat Sheet", by: "OWASP Cheat Sheet Series", url: "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html",
     level: "Advanced", access: "Free",
@@ -222,6 +237,11 @@ const resources: Record<string, LearningResource> = {
     kind: "Exercise", title: "CVSS v4.0 calculator", by: "FIRST", url: "https://www.first.org/cvss/calculator/4-0",
     level: "Intermediate", access: "Free",
     note: "Score a finding yourself, then add Threat and Environmental metrics and see how the score changes.",
+  },
+  "cisa-kev": {
+    kind: "Exercise", title: "Known Exploited Vulnerabilities Catalog", by: "CISA", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    level: "Intermediate", access: "Free",
+    note: "CISA's catalogue of vulnerabilities with confirmed exploitation in the wild, downloadable as CSV or JSON. Check whether the CVEs your dependency scanner reports appear in it.",
   },
   "janca-alice-bob": {
     kind: "Book", title: "Alice and Bob Learn Application Security", by: "Tanya Janca (Wiley, 2020)", url: "https://www.wiley.com/en-us/Alice+and+Bob+Learn+Application+Security-p-9781119687405",

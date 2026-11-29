@@ -21,7 +21,7 @@ const topic: Topic = {
   practiceNote: "Design a battery-powered sensor node on paper: its state machine, a timing budget per event, sleep strategy, watchdog plan and how it updates firmware safely.",
   books: ["making-embedded-systems-2e"],
   start: { watch: "qp-superloop" },
-  howToUse: "The Quantum Leaps lessons cover the superloop, state machines, real-time scheduling analysis for active objects and low power in that order; the three articles cover DMA, watchdogs and firmware updates. Bring-up is covered by Making Embedded Systems (chapter 3); for safety standards, knowing that MISRA C and functional-safety standards exist and that safety-critical employers follow them is enough at this level.",
+  howToUse: "The Quantum Leaps lessons cover the superloop, state machines, real-time scheduling analysis for active objects and low power in that order; the three articles cover DMA, watchdogs and firmware updates. Bring-up is covered by Making Embedded Systems (chapter 3) and the physical debugging lesson in Electronics basics; for safety standards, knowing that MISRA C and functional-safety standards exist and that safety-critical employers follow them is enough at this level.",
   interview: [
     { title: "Embedded: Design", href: "/questions/embedded?group=Design", detail: "Designing a small device: architecture, state machines, power, watchdogs and updates." },
     { title: "Embedded: Interrupts & real-time", href: "/questions/embedded?group=Interrupts+%26+real-time", detail: "Real-time constraints, ISRs and RTOS choices." },

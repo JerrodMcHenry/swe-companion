@@ -19,7 +19,7 @@ const guide: CareerGuide = {
         "Interview tomorrow: open your company and role page and work down its categories in order; solve a few Core problems (shown first on Coding Problems) in the patterns you are least sure of; reread the Interview approach questions; prepare three behavioral stories; read the employer's official preparation page; then rest.",
         "In three days: add the Important problems for those patterns and the top two or three categories on your company page, and do one timed practice problem out loud.",
         "In one week: add the rest of your company or role selection, at least one mock interview, and one system design walkthrough if your recruiter confirms a design round.",
-        "In several weeks: follow a longer plan such as Grind 75 or the NeetCode roadmap, and use the Resource Library for topics you are weak in.",
+        "In several weeks: keep your company or role page as the priority list, add a longer problem plan such as Grind 75 or the NeetCode roadmap, and use the Resource Library only for topics you are weak in.",
         "Core problems cover common, transferable patterns. They are a starting point, not a prediction of what any employer will ask.",
       ],
     },
@@ -74,7 +74,7 @@ const guide: CareerGuide = {
       heading: "Mock interviews",
       items: [
         "Watch one official mock interview first to see what interviewers expect: Google, Amazon and Microsoft publish free videos (below, and on their company pages). They show expectations and communication, not the exact format of your interview.",
-        "Then practise at least once in realistic conditions: a timed problem, out loud, with a friend or peer playing the interviewer, followed by honest feedback.",
+        "Then practise at least once in realistic conditions: a timed problem, out loud, with a friend or peer playing the interviewer, followed by honest feedback. Free peer platforms and recorded mock interviews with interviewer feedback are listed below.",
       ],
     },
     {
@@ -100,9 +100,14 @@ const guide: CareerGuide = {
   ],
   resources: [
     {
-      title: "Tech Interview Handbook — Coding interview techniques",
-      url: "https://www.techinterviewhandbook.org/coding-interview-techniques/",
-      note: "Free: what to do before, during and after a coding interview, with a checklist.",
+      title: "Tech Interview Handbook — Coding interview best practices",
+      url: "https://www.techinterviewhandbook.org/coding-interview-cheatsheet/",
+      note: "Free: what to do before, during and after a coding interview, including talking through your code and testing it, with a checklist.",
+    },
+    {
+      title: "Tech Interview Handbook — Coding interview rubrics",
+      url: "https://www.techinterviewhandbook.org/coding-interview-rubrics/",
+      note: "Free: how interviewers typically score communication, problem solving, technical competency and testing, describing strong-hire to no-hire performance for each. Written by a former Meta engineer; real rubrics vary by employer.",
     },
     {
       title: "Google — mock coding interview",
@@ -118,6 +123,16 @@ const guide: CareerGuide = {
       title: "Interviewing at Google: tips",
       url: "https://www.google.com/about/careers/applications/interview-tips",
       note: "Official employer guidance on explaining your thinking and answering behavioral questions; useful beyond Google.",
+    },
+    {
+      title: "interviewing.io — Mock interview replays",
+      url: "https://interviewing.io/mocks",
+      note: "Free recordings of anonymized practice interviews with engineers from large tech companies, each with the interviewer's written feedback on communication and problem solving. Live mock interviews on the site are paid.",
+    },
+    {
+      title: "Aced Practice (formerly Pramp) — Peer mock interviews",
+      url: "https://www.aced.io/practice",
+      note: "Free with an account: scheduled peer sessions where you and a partner interview each other for about 30 minutes each. Free users get a monthly allowance of sessions; a paid membership is offered but not needed.",
     },
   ],
   relatedQuestions: ["data-structures-algorithms", "testing-debugging", "behavioral", "projects-take-homes"],

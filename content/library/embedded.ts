@@ -77,6 +77,16 @@ const resources: Record<string, LearningResource> = {
     level: "Entry", access: "Free",
     note: "Input and output voltage thresholds for 5 V and 3.3 V parts, and when two devices need level shifting.",
   },
+  "sparkfun-oscilloscope": {
+    kind: "Article", title: "How to Use an Oscilloscope", by: "SparkFun Learn", url: "https://learn.sparkfun.com/tutorials/how-to-use-an-oscilloscope/all",
+    level: "Entry", access: "Free",
+    note: "Bandwidth and sample rate, vertical and horizontal controls, triggers and probes, then measuring voltage, frequency and ringing. Practising needs an oscilloscope and a low-voltage circuit.",
+  },
+  "nordic-physical-debugging": {
+    kind: "Docs", title: "Physical debugging (nRF Connect SDK Intermediate, lesson 2)", by: "Nordic Semiconductor DevAcademy", url: "https://academy.nordicsemi.com/courses/nrf-connect-sdk-intermediate/lessons/lesson-2-debugging/topic/physical-debugging/",
+    level: "Intermediate", access: "Free",
+    note: "When to reach for a multimeter, logic analyser, oscilloscope or power profiler, after checking power and wiring, and toggling pins to trace code. Nordic examples; the methods are general.",
+  },
   "sparkfun-schematic": {
     kind: "Article", title: "How to Read a Schematic", by: "SparkFun Learn", url: "https://learn.sparkfun.com/tutorials/how-to-read-a-schematic/all",
     level: "Entry", access: "Free",
@@ -128,6 +138,11 @@ const resources: Record<string, LearningResource> = {
     kind: "Article", title: "Analog to Digital Conversion", by: "SparkFun Learn", url: "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion/all",
     level: "Entry", access: "Free",
     note: "How an ADC turns a voltage into a number, and the ratiometric formula relating the reading, system voltage and resolution (Arduino examples).",
+  },
+  "ti-can-intro": {
+    kind: "Article", title: "Introduction to the Controller Area Network (CAN) (PDF)", by: "Steve Corrigan, Texas Instruments (SLOA101B, 2016)", url: "https://www.ti.com/lit/an/sloa101b/sloa101b.pdf",
+    level: "Intermediate", access: "Free",
+    note: "Classic CAN: standard and extended frames, arbitration with dominant and recessive bits, message types, error checking and fault confinement, and bus wiring with transceivers. CAN FD is not covered.",
   },
   "lowbyte-bare-metal": {
     kind: "Playlist", title: "Blinky To Bootloader: Bare Metal Programming Series", by: "Low Byte Productions", url: "https://www.youtube.com/playlist?list=PLP29wDx6QmW7HaCrRydOnxcy8QmW0SNdQ",

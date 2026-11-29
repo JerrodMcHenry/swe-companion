@@ -3,11 +3,6 @@ import type { LearningResource } from "../types";
 // Backend engineering: APIs, frameworks, deployment, concurrency, caching, messaging, architecture, distributed systems, observability, system design.
 const resources: Record<string, LearningResource> = {
   // ----- Distributed systems -----
-  "kleppmann-ds-intro": {
-    kind: "Video", title: "Distributed Systems 1.1: Introduction", by: "Martin Kleppmann, University of Cambridge", url: "https://www.youtube.com/watch?v=UEAMfLPZZhE",
-    duration: "14:35", level: "Intermediate", access: "Free",
-    note: "A precise, short explanation of what a distributed system is and why it is hard. The first video of the series below.",
-  },
   "kleppmann-ds-series": {
     kind: "Playlist", title: "Distributed Systems lecture series", by: "Martin Kleppmann, University of Cambridge", url: "https://www.youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB",
     videos: 23, level: "Intermediate", access: "Free",
@@ -29,6 +24,10 @@ const resources: Record<string, LearningResource> = {
   "aws-timeouts-retries": {
     kind: "Article", title: "Timeouts, retries and backoff with jitter", by: "Marc Brooker, Amazon Builders' Library", url: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
     access: "Free", note: "How a very large system handles transient failures, directly usable in design discussions.",
+  },
+  "microservices-saga": {
+    kind: "Article", title: "Pattern: Saga", by: "Chris Richardson, microservices.io", url: "https://microservices.io/patterns/data/saga.html",
+    level: "Intermediate", access: "Free", note: "Keeping data consistent across services without two-phase commit: local transactions with compensating actions, choreography versus orchestration. The site also promotes the author's paid workshops.",
   },
   "gossip-glomers": {
     kind: "Exercise", title: "Gossip Glomers", by: "Fly.io, with Jepsen's Maelstrom", url: "https://fly.io/dist-sys/",
@@ -190,7 +189,7 @@ const resources: Record<string, LearningResource> = {
   "nana-docker-crash-course": {
     kind: "Video", title: "Docker Crash Course for Absolute Beginners", by: "TechWorld with Nana", url: "https://www.youtube.com/watch?v=pg19Z8LL06w",
     duration: "1:07:39", level: "Entry", access: "Free",
-    note: "Images, containers, registries, port binding and writing a Dockerfile for a Node.js app, with chapters.",
+    note: "Images, containers, registries, port binding and writing a Dockerfile for a Node.js app, with chapters. Use a current Node LTS base image rather than the node:19 shown.",
   },
   "github-actions-beginners": {
     kind: "Video", title: "How to use GitHub Actions", by: "GitHub (GitHub for Beginners)", url: "https://www.youtube.com/watch?v=BQrohJ3PT7I",

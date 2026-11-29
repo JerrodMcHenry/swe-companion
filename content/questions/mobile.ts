@@ -11,7 +11,7 @@ const questions: Question[] = [
   {
     group: "Platform fundamentals",
     question: "Android: what is process death, and which state survives it?",
-    answer: "When your app is in the background, the system can kill its process to reclaim memory. When the user returns, Android recreates the activity, and the user expects to find the screen as they left it. ViewModel state survives configuration changes but not process death. Saved instance state (SavedStateHandle in a ViewModel, rememberSaveable in Compose) survives both but should hold only small, simple values such as an ID or a search query. Anything larger or important belongs in persistent storage such as Room or DataStore.",
+    answer: "When your app is in the background, the system can kill its process to reclaim memory. When the user returns, Android recreates the activity, and the user expects to find the screen as they left it. ViewModel state survives configuration changes but not process death. Saved instance state (SavedStateHandle in a ViewModel, rememberSaveable in Compose) survives both but should hold only small, simple values such as an ID or a search query. It is restored only after a system-initiated kill: if the user dismisses the screen (back, or swiping the app away from Recents), it is cleared. Anything larger or important belongs in persistent storage such as Room or DataStore.",
     followUps: ["Why not put a whole list of items in saved state?"],
     source: { title: "Android Developers — Save UI states", url: "https://developer.android.com/topic/libraries/architecture/saving-states" },
   },
@@ -52,7 +52,7 @@ const questions: Question[] = [
   {
     group: "Platform fundamentals",
     question: "Swift: what do async/await, actors, @MainActor and Sendable do?",
-    answer: "async/await lets a function suspend while it waits, for example for a network call, without blocking a thread. An actor protects its mutable state by letting only one task access it at a time, so callers from outside must await. @MainActor is a global actor for the main thread: types and functions marked with it, such as SwiftUI views and UI models, always run there. Sendable marks values that are safe to pass between concurrency domains. In the Swift 6 language mode the compiler checks these rules and reports possible data races as errors.",
+    answer: "async/await lets a function suspend while it waits, for example for a network call, without blocking a thread. An actor protects its mutable state by letting only one task access it at a time, so callers from outside must await. Actors are reentrant: at an await inside an actor method other calls can run, so re-check state after each await. @MainActor is a global actor for the main thread: types and functions marked with it, such as SwiftUI views and UI models, always run there. Sendable marks values that are safe to pass between concurrency domains. In the Swift 6 language mode the compiler checks these rules and reports possible data races as errors.",
     followUps: ["Why are value types usually easy to make Sendable?"],
     source: { title: "The Swift Programming Language — Concurrency", url: "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/" },
   },
@@ -66,9 +66,9 @@ const questions: Question[] = [
   {
     group: "UI & state",
     question: "How does declarative UI (SwiftUI, Jetpack Compose) update the screen when data changes?",
-    answer: "You describe the UI as a function of state instead of changing views by hand. When state that a view or composable reads changes, the framework runs that code again (recomposition in Compose, re-evaluating the view body in SwiftUI) and applies only the differences to the screen. So the code must be fast and free of side effects, because it can run often and in any order. Work such as network calls belongs in effects or view models, not in the UI function itself.",
+    answer: "You describe the UI as a function of state instead of changing views by hand. When state that a view or composable reads changes, the framework runs that code again (recomposition in Compose, re-evaluating the view body in SwiftUI) and applies only the differences to the screen. So the code must be fast and free of side effects, because it can run as often as every frame or be skipped entirely. Work such as network calls belongs in effects or view models, not in the UI function itself.",
     followUps: ["Where should you start a network request in Compose, and where in SwiftUI?"],
-    source: { title: "Android Developers — Lifecycle of composables", url: "https://developer.android.com/develop/ui/compose/lifecycle" },
+    source: { title: "Android Developers — Thinking in Compose", url: "https://developer.android.com/develop/ui/compose/mental-model" },
   },
   {
     group: "UI & state",
@@ -80,7 +80,7 @@ const questions: Question[] = [
   {
     group: "UI & state",
     question: "SwiftUI: explain @State, @Binding and @Observable.",
-    answer: "@State is private storage owned by a view for simple values, such as whether a sheet is showing; SwiftUI keeps it across view updates. @Binding gives a child view read and write access to state owned by someone else, without copying it. @Observable is a macro for model classes: views that read its properties update automatically when those properties change, and only those views. Pass observable models down directly or through the environment, and use @Bindable when a view needs bindings to a model's properties.",
+    answer: "@State is private storage owned by a view for simple values, such as whether a sheet is showing; SwiftUI keeps it across view updates. @Binding gives a child view read and write access to state owned by someone else, without copying it. @Observable is a macro for model classes: views that read its properties update automatically when those properties change, and only those views. A view that creates a model stores it in @State so it is not recreated on each update. Pass observable models down directly or through the environment, and use @Bindable when a view needs bindings to a model's properties.",
     code: `@Observable final class Cart { var items: [Item] = [] }
 
 struct QuantityStepper: View {
@@ -110,7 +110,7 @@ struct QuantityStepper: View {
   {
     group: "Data & networking",
     question: "How would you make an app work offline?",
-    answer: "Make the local database the single source of truth: the UI always reads from it through a repository, and the network only updates it. On launch, show the stored data immediately, then refresh in the background. For writes, save locally first, queue the change and sync it when the network returns, for example with WorkManager on Android, retrying with exponential backoff. Decide how to resolve conflicts when the same data changed on the server and the device; last write wins is a common default, using timestamps. Show users what is still pending or stale.",
+    answer: "Make the local database the single source of truth: the UI always reads from it through a repository, and the network only updates it. On launch, show the stored data immediately, then refresh in the background. For writes, save locally first, queue the change and sync it when the network returns, retrying with exponential backoff: WorkManager on Android; on iOS, a background task (BGTaskScheduler) or a background URLSession transfer, which the system schedules when it chooses. Decide how to resolve conflicts when the same data changed on the server and the device; last write wins is a common default, but device clocks drift, so prefer server-assigned timestamps or version numbers. Show users what is still pending or stale.",
     followUps: ["What would you do if two devices edit the same note offline?", "Which data should never be cached?"],
     source: { title: "Android Developers — Build an offline-first app", url: "https://developer.android.com/topic/architecture/data-layer/offline-first" },
   },
@@ -152,7 +152,7 @@ struct QuantityStepper: View {
   {
     group: "Architecture & performance",
     question: "Review this Swift code. Why might the view controller never be deallocated?",
-    answer: "The view controller strongly owns the timer, and the timer's closure strongly captures self, so they keep each other alive: a strong reference cycle. ARC frees an object only when no strong references remain, so the controller leaks even after it leaves the screen, and the timer keeps firing. Capture self weakly in the closure ([weak self]) and invalidate the timer when it is no longer needed. Use unowned only when the captured object is guaranteed to outlive the closure. Xcode's memory graph debugger shows such cycles.",
+    answer: "The view controller strongly owns the timer, and the timer's closure strongly captures self, so they keep each other alive: a strong reference cycle. The run loop also retains a scheduled timer, so the closure keeps self alive until the timer is invalidated. ARC frees an object only when no strong references remain, so the controller leaks even after it leaves the screen, and the timer keeps firing. Capture self weakly in the closure ([weak self]) and invalidate the timer when it is no longer needed. Use unowned only when the captured object is guaranteed to outlive the closure. Xcode's memory graph debugger shows such cycles. In the Swift 6 language mode this snippet also fails to compile, because the timer's closure is not main-actor isolated; a Task loop cancelled when the screen disappears avoids both problems.",
     code: `final class FeedViewController: UIViewController {
     var timer: Timer?
     override func viewDidLoad() {
@@ -176,14 +176,14 @@ struct QuantityStepper: View {
   {
     group: "Security, testing & release",
     question: "How do you store secrets and tokens securely in a mobile app?",
-    answer: "Store user tokens in the platform's protected storage: the Keychain on iOS, or on Android encrypt them with a key kept in the Android Keystore, whose key material cannot be extracted from the app process. Never store them in plain preferences, logs or files. Do not ship API secrets in the app at all: anything in the binary can be extracted by decompiling it, so keep secrets on your server and have the app call your backend. Prefer short-lived access tokens with refresh tokens, and clear them on logout. OWASP MASVS-STORAGE and MASVS-CRYPTO list the controls to check.",
+    answer: "Store user tokens in the platform's protected storage: the Keychain on iOS, with an accessibility class such as kSecAttrAccessibleWhenUnlockedThisDeviceOnly, or on Android encrypt them with a key kept in the Android Keystore, whose key material cannot be extracted from the app process. Never store them in plain preferences, logs or files. Do not ship API secrets in the app at all: anything in the binary can be extracted by decompiling it, so keep secrets on your server and have the app call your backend. Prefer short-lived access tokens with refresh tokens, and clear them on logout. OWASP MASVS-STORAGE and MASVS-CRYPTO list the controls to check.",
     followUps: ["If a third-party API needs a key, how can the app use it without shipping the key?"],
     source: { title: "Android Developers — Android Keystore system", url: "https://developer.android.com/privacy-and-security/keystore" },
   },
   {
     group: "Security, testing & release",
     question: "What is certificate pinning, and what are its risks?",
-    answer: "Normally an app trusts any valid certificate signed by a trusted certificate authority. Pinning restricts the app to specific certificates or public keys for your servers, which protects against a mis-issued or rogue certificate. The risk is availability: if the server's certificate or key changes and the app does not have the new pin, the app cannot connect until users install an update. Mitigate it by pinning public keys rather than leaf certificates, including backup pins and planning rotation. Android's network security configuration supports pin sets with an expiry date, which avoids lock-out but lets pinning lapse.",
+    answer: "Normally an app trusts any valid certificate signed by a trusted certificate authority. Pinning restricts the app to specific certificates or public keys for your servers, which protects against a mis-issued or rogue certificate. The risk is availability: if the server's certificate or key changes and the app does not have the new pin, the app cannot connect until users install an update. Mitigate it by pinning public keys rather than leaf certificates, including backup pins and planning rotation. Both platforms support declarative pins: Android's network security configuration and, on iOS, NSPinnedDomains in Info.plist. Android pin sets can have an expiry date, which avoids lock-out, but after it pinning is no longer enforced. Pinning does not stop someone analysing their own device's traffic on a rooted or jailbroken phone.",
     followUps: ["When would you decide not to pin?"],
     source: { title: "Android Developers — Network security configuration", url: "https://developer.android.com/privacy-and-security/security-config" },
   },
@@ -197,7 +197,7 @@ struct QuantityStepper: View {
   {
     group: "Security, testing & release",
     question: "Walk me through releasing an update safely to the app stores.",
-    answer: "Build a signed release: on Android, sign with your upload key and let Play App Signing sign for distribution; on iOS, archive in Xcode with a distribution certificate. Test it with real users first through TestFlight or Play's internal and closed testing tracks. Release gradually: a staged rollout on Google Play, or phased release on the App Store, while you watch crash rates and key metrics, and halt the rollout if they regress. Because old versions stay installed for months and store review takes time, keep the server API backward compatible and put risky features behind remote flags.",
+    answer: "Build a signed release: on Android, sign with your upload key and let Play App Signing sign for distribution; on iOS, archive in Xcode with a distribution certificate. Test it with real users first through TestFlight or Play's internal and closed testing tracks. Release gradually: a staged rollout on Google Play, or phased release on the App Store (it limits only automatic updates; anyone can still download the new version manually), while you watch crash rates and key metrics, and halt the rollout if they regress. Because old versions stay installed for months and store review takes time, keep the server API backward compatible and put risky features behind remote flags.",
     followUps: ["What would you do if the new version crashes for 2% of users?"],
     source: { title: "Play Console Help — Prepare and roll out a release", url: "https://support.google.com/googleplay/android-developer/answer/9859348" },
   },

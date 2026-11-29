@@ -15,11 +15,11 @@ const topic: Topic = {
     "Saying no or pushing back using technical facts and alternatives, not opinion",
   ],
   watch: ["aced-complex-customer-problem"],
-  read: ["design-docs-at-google", "tatham-bug-reports", "atlassian-incident-communication"],
+  read: ["design-docs-at-google", "tatham-bug-reports", "gitlab-support-get-help", "atlassian-incident-communication"],
   practice: ["google-tech-writing-one"],
   practiceNote: "Write a one-page status update for a delayed customer project: what happened, impact, options with trade-offs, your recommendation and the next update time.",
   start: { practice: "google-tech-writing-one" },
-  howToUse: "Google's course and Design Docs at Google cover writing; Tatham covers troubleshooting and Atlassian covers incident updates. Escalation, saying no and objection handling have no strong free resource; the interview scenarios and the Aced example are the closest practice.",
+  howToUse: "Google's course covers writing, and Design Docs at Google covers presenting a decision with its alternatives and trade-offs. Tatham covers what to ask a customer when troubleshooting, GitLab's support handbook covers escalating with evidence and a clear ask, and Atlassian covers incident updates. No strong free resource covers saying no or objection handling grounded in technical facts (state the constraint, the evidence and an alternative); the interview scenarios and the Aced example are the closest practice.",
   interview: [
     { title: "Customer Scenarios: Communication & ownership", href: "/questions/customer-scenarios?group=Communication+%26+ownership", detail: "Explaining trade-offs and responding to requests you disagree with." },
     { title: "Customer Scenarios: Objections & business value", href: "/questions/customer-scenarios?group=Objections+%26+business+value", detail: "Unsupported requests, objections and competing stakeholders." },
